@@ -3,14 +3,11 @@
 import { useState, useEffect } from 'react';
 
 const SECTIONS = [
-  'Changelog', 'The Ask', 'Founding Team', 'Technology', 'Pricing',
-  'Hub OPEX', 'Company Overhead', 'Unit Economics', 'Breakeven',
-  'Hub 1 CAPEX', 'Hub P&L', 'Company P&L', 'Cash Flow',
-  'Capital Deploy', 'Multi-Hub', 'Sensitivity', 'Capital Protection',
-  'Customer Econ', 'Investor Returns', 'Dilution', 'Roadmap',
-  'Competition', 'Key Numbers', 'Formulas',
-  'Margin Terms', 'Valuation Terms', 'Customer Metrics', 'Financial Statements',
-  'Growth Metrics', 'Investment Terms', 'Operational Terms', 'Investor Q&A',
+  'The Ask', 'What We Do', 'Pricing', 'Blended Rate',
+  'Hub Setup', 'Running Cost', 'Contribution Margin', 'Breakeven',
+  '12-Month Projection', 'Cash Flow', 'Capital Security', 'EBITDA & Net Margin',
+  'Valuation', 'Customer Economics', 'Competition', 'Scaling',
+  'Team', 'Risk', 'The Bottom Line',
 ];
 
 export function FinancialNavigation({ containerRef }: { containerRef: React.RefObject<HTMLDivElement | null> }) {

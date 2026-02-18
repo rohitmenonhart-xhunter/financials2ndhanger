@@ -10,7 +10,7 @@ function SH({ num, tag, tagColor, title, highlight }: { num: number; tag: string
     );
 }
 
-function CalcBlock({ label, formula, result }: { label: string; formula: string; result: string }) {
+function CB({ label, formula, result }: { label: string; formula: string; result: string }) {
     return (
         <div className="neo-card-flat bg-[#F5F0E8] p-3 mb-2">
             <span className="font-mono text-[8px] tracking-wider text-[#8A8A8A] block">{label}</span>
@@ -20,159 +20,78 @@ function CalcBlock({ label, formula, result }: { label: string; formula: string;
     );
 }
 
-export function SectionChangelog() {
-    const changes = [
-        { item: 'Machine cost', from: '₹4L', to: '₹4.6L', note: 'Supplier-verified, Murahari at factory in Coimbatore' },
-        { item: 'Hub 1 CAPEX', from: '₹10L', to: '₹10.6L', note: 'Updated machine cost flows through' },
-        { item: 'Hub 2/3 CAPEX', from: '₹8.3L each', to: '₹8.9L each', note: 'Same machine cost update' },
-        { item: 'Damage reserve', from: 'Not included', to: '₹5,000/month', note: 'New line item added to hub OPEX' },
-        { item: 'Hub OPEX', from: '₹76,500', to: '₹81,500', note: 'Damage reserve + cost adjustments' },
-        { item: 'Hub fixed costs', from: '₹59,000', to: '₹64,000', note: 'Damage reserve classified as fixed' },
-        { item: 'Variable cost/piece', from: '₹1.30', to: '₹1.35', note: '₹17,500 / ~13,000 pieces' },
-        { item: 'Contribution margin', from: '₹11.85 (90.1%)', to: '₹11.80 (89.7%)', note: '₹13.15 - ₹1.35' },
-        { item: 'Hub breakeven', from: '192 pcs/day', to: '209 pcs/day', note: '₹64,000 / ₹11.80 / 26 days' },
-        { item: 'Company breakeven', from: '375 pcs/day', to: '393 pcs/day', note: '₹120,500 / ₹11.80 / 26 days' },
-        { item: 'Ask', from: '₹45L for 12%', to: '₹50L for 12%', note: 'Higher CAPEX + speed reserve' },
-        { item: 'Post-money valuation', from: '₹3.75 Cr', to: '₹4.17 Cr', note: '₹50L / 12% = ₹4.17 Cr' },
-        { item: 'Technology', from: 'External dev team', to: 'Hitroo (Rohit\'s own studio)', note: 'CEO = CTO, tech cost near zero' },
-        { item: 'Company overhead', from: 'Previous structure', to: '₹56,500/month', note: 'Rohit ₹20K + Murahari ₹15K + Vibhav ₹15K + Admin ₹6.5K' },
-    ];
-    return (
-        <div data-section="changelog" className="section-block">
-            <div className="section-reveal">
-                <SH num={0} tag="Changelog" tagColor="coral" title="What Changed from v4." highlight="Supplier-Verified Updates." />
-                <div className="table-scroll-wrapper max-w-4xl mx-auto">
-                    <table className="financial-table"><thead><tr><th>Item</th><th>v4</th><th>v5</th><th>Reason</th></tr></thead>
-                        <tbody>{changes.map((c, i) => (<tr key={i}><td className="font-bold">{c.item}</td><td className="row-negative">{c.from}</td><td className="row-positive">{c.to}</td><td className="text-[#8A8A8A]">{c.note}</td></tr>))}</tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    );
-}
-
+/* ── SECTION 1: THE ASK ── */
 export function SectionAsk() {
     return (
         <div data-section="1" className="section-block">
             <div className="section-reveal">
-                <SH num={1} tag="The Ask" tagColor="pink" title="Raising ₹50,00,000." highlight="12% Equity." />
+                <SH num={1} tag="The Ask" tagColor="pink" title="Raising ₹15,00,000." highlight="5% Equity." />
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto mb-4">
                     <div className="neo-card-solid-pink p-4 text-center shadow-[4px_4px_0px_#1A1A1A]">
-                        <span className="stat-number text-2xl sm:text-3xl text-white">₹50L</span>
+                        <span className="stat-number text-2xl sm:text-3xl text-white">₹15L</span>
                         <span className="font-mono text-[8px] text-white/70 block mt-1">RAISING</span>
                     </div>
-                    <div className="neo-card-yellow p-4 text-center">
-                        <span className="stat-number text-2xl sm:text-3xl text-[#1A1A1A]">12%</span>
-                        <span className="font-mono text-[8px] text-[#4A4A4A] block mt-1">EQUITY OFFERED</span>
+                    <div className="neo-card p-4 text-center shadow-[4px_4px_0px_#1A1A1A]">
+                        <span className="stat-number text-2xl sm:text-3xl text-[#1A1A1A]">5%</span>
+                        <span className="font-mono text-[8px] text-[#8A8A8A] block mt-1">EQUITY</span>
                     </div>
-                    <div className="neo-card-mint p-4 text-center">
-                        <span className="stat-number text-2xl sm:text-3xl text-[#1A1A1A]">₹4.17 Cr</span>
-                        <span className="font-mono text-[8px] text-[#4A4A4A] block mt-1">POST-MONEY VALUATION</span>
+                    <div className="neo-card p-4 text-center shadow-[4px_4px_0px_#1A1A1A]">
+                        <span className="stat-number text-2xl sm:text-3xl text-[#1A1A1A]">₹3 Cr</span>
+                        <span className="font-mono text-[8px] text-[#8A8A8A] block mt-1">POST-MONEY</span>
                     </div>
                 </div>
                 <div className="max-w-2xl mx-auto space-y-2">
-                    <CalcBlock label="POST-MONEY VALUATION" formula="Investment / Equity % = ₹50,00,000 / 0.12" result="= ₹4,16,66,667 (~₹4.17 Crore)" />
-                    <CalcBlock label="PRE-MONEY VALUATION" formula="Post-Money - Investment = ₹4,16,66,667 - ₹50,00,000" result="= ₹3,66,66,667 (~₹3.67 Crore)" />
-                    <CalcBlock label="DILUTION FACTOR" formula="100% - New Equity = 100% - 12%" result="= 88% (all existing shareholders multiplied by 0.88)" />
+                    <CB label="USE OF FUNDS" formula="1 hub setup + 12 months runway + contingency buffer" result="Prove the model with one hub, reach profitability, then raise Seed with real data." />
+                    <CB label="VALUATION" formula="₹15L / 5% equity" result="= ₹3.00 Cr post-money valuation" />
+                    <CB label="PRE-MONEY" formula="Post-money - Investment = ₹3.00 Cr - ₹15L" result="= ₹2.85 Cr pre-money valuation" />
                 </div>
             </div>
         </div>
     );
 }
 
-export function SectionTeam() {
-    const team = [
-        { name: 'Rohit', role: 'CEO, Strategy, Tech, Finance', equity: '50%', postEq: '44%', salary: '₹20,000', note: 'Also CTO. Builds app via Hitroo (own dev studio). Handles investor relations, finances, product decisions.' },
-        { name: 'Murahari', role: 'Operations', equity: '25%', postEq: '22%', salary: '₹15,000', note: 'At hub daily. Currently at factory in Coimbatore evaluating machine specs. Quality control, vendor management.' },
-        { name: 'Vibhav', role: 'Marketing & Growth', equity: '25%', postEq: '22%', salary: '₹15,000', note: 'Door-to-door customer acquisition. PG partnerships. Field marketing. Referral program management.' },
-    ];
+/* ── SECTION 2: WHAT WE DO ── */
+export function SectionWhatWeDo() {
     return (
         <div data-section="2" className="section-block">
             <div className="section-reveal">
-                <SH num={2} tag="Founding Team & Equity" tagColor="coral" title="Three Founders." highlight="Skin in the Game." />
-                <div className="table-scroll-wrapper max-w-4xl mx-auto mb-4">
-                    <table className="financial-table"><thead><tr><th>Founder</th><th>Role</th><th>Pre-Investment Equity</th><th>Monthly Salary</th><th>Notes</th></tr></thead>
-                        <tbody>{team.map((t, i) => (<tr key={i}><td className="font-bold">{t.name}</td><td>{t.role}</td><td>{t.equity}</td><td>{t.salary}</td><td className="text-[#8A8A8A]">{t.note}</td></tr>))}</tbody>
-                    </table>
+                <SH num={2} tag="What We Do" tagColor="coral" title="Sub-1-Hour Doorstep Ironing." highlight="India's First." />
+                <div className="neo-card p-4 max-w-3xl mx-auto mb-4">
+                    <span className="font-display text-xs text-[#1A1A1A] block mb-2">The Flow</span>
+                    <span className="font-mono text-[9px] text-[#4A4A4A] block">Customer places order through our app. Freelancer rider on bike picks up clothes from their door. Brings to our hub. Industrial steam press machine presses at 150 pieces per hour — one shirt takes 24 seconds. Same rider delivers back. Express: under 1 hour. Regular: same day.</span>
+                    <span className="font-mono text-[9px] text-[#1A1A1A] block mt-3">No van. No store. No walk-in. Just a hub with a machine, two operators, and freelance riders on their own bikes paid per km-based trip pricing.</span>
                 </div>
-                <div className="max-w-2xl mx-auto space-y-2 mb-4">
-                    <CalcBlock label="POST-DILUTION: ROHIT" formula="50% x (1 - 12%) = 50% x 0.88" result="= 44.0%" />
-                    <CalcBlock label="POST-DILUTION: MURAHARI" formula="25% x (1 - 12%) = 25% x 0.88" result="= 22.0%" />
-                    <CalcBlock label="POST-DILUTION: VIBHAV" formula="25% x (1 - 12%) = 25% x 0.88" result="= 22.0%" />
+                <h3 className="font-display text-sm text-center text-[#1A1A1A] mb-3">Technology — Three Applications Under Development</h3>
+                <div className="space-y-3 max-w-3xl mx-auto mb-4">
+                    <div className="neo-card p-3">
+                        <span className="font-display text-xs text-[#1A1A1A] block mb-1">1. Customer App</span>
+                        <span className="font-mono text-[9px] text-[#4A4A4A]">Place orders, choose express or regular, live tracking of rider and order status, payment integration, order history, ratings.</span>
+                    </div>
+                    <div className="neo-card p-3">
+                        <span className="font-display text-xs text-[#1A1A1A] block mb-1">2. Rider App</span>
+                        <span className="font-mono text-[9px] text-[#4A4A4A]">Receive dispatch notifications, km-based earnings tracker, navigation, delivery confirmation, weekly earnings dashboard.</span>
+                    </div>
+                    <div className="neo-card p-3">
+                        <span className="font-display text-xs text-[#1A1A1A] block mb-1">3. Hub Management App</span>
+                        <span className="font-mono text-[9px] text-[#4A4A4A]">Incoming order queue, express priority flagging, operator workflow, rider dispatch, daily analytics, inventory tracking.</span>
+                    </div>
                 </div>
-                <div className="neo-card-flat p-3 max-w-xl mx-auto text-center">
-                    <span className="font-display text-xs text-[#1A1A1A] block mb-2">Post Pre-Seed Cap Table</span>
-                    <span className="font-mono text-[9px] text-[#4A4A4A]">Rohit 44% | Murahari 22% | Vibhav 22% | Investor 12% | Total 100%</span>
+                <div className="neo-card-flat bg-[#F5F0E8] p-3 max-w-3xl mx-auto">
+                    <span className="font-mono text-[8px] tracking-wider text-[#8A8A8A] block">BUILT IN-HOUSE</span>
+                    <span className="font-mono text-[9px] text-[#4A4A4A] block mt-1">All three built by CEO/CTO through Hitroo (own dev studio). Small team of interns + AI-assisted development. Zero external agency cost.</span>
                 </div>
-            </div>
-        </div>
-    );
-}
-
-export function SectionHitroo() {
-    return (
-        <div data-section="3" className="section-block">
-            <div className="section-reveal">
-                <SH num={3} tag="Technology" tagColor="pink" title="The Hitroo Advantage." highlight="95% Cost Savings on Tech." />
-                <div className="neo-card-flat p-4 max-w-3xl mx-auto mb-4">
-                    <span className="font-display text-sm text-[#1A1A1A] block mb-2">What is Hitroo</span>
-                    <span className="font-mono text-[9px] text-[#4A4A4A] block">Hitroo is Rohit&apos;s own development studio. Rohit is the developer. Small team of interns combined with AI-assisted development. This means zero external tech dependency — no agency invoices, no ₹1-2L/month developer costs.</span>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-3xl mx-auto mb-4">
-                    <div className="neo-card p-3"><span className="font-display text-xs text-[#1A1A1A] block mb-1">Zero External Tech Cost</span><span className="font-mono text-[9px] text-[#4A4A4A]">No agency invoices. No ₹1-2L/month developer costs. CEO is the CTO. Full ownership of codebase.</span></div>
-                    <div className="neo-card p-3"><span className="font-display text-xs text-[#1A1A1A] block mb-1">₹3,000/month Total Tech Budget</span><span className="font-mono text-[9px] text-[#4A4A4A]">Servers + hosting + SMS credits + payment gateway. That is the entire technology budget at pre-seed stage.</span></div>
-                    <div className="neo-card p-3"><span className="font-display text-xs text-[#1A1A1A] block mb-1">Ship Same Night</span><span className="font-mono text-[9px] text-[#4A4A4A]">If the app needs a feature tomorrow, Rohit builds it that night. Full control over product roadmap and execution speed.</span></div>
-                    <div className="neo-card p-3"><span className="font-display text-xs text-[#1A1A1A] block mb-1">AI-Leveraged Development</span><span className="font-mono text-[9px] text-[#4A4A4A]">1 developer with AI tools produces the output of a 3-4 person team. At pre-seed with 200 customers, app needs three capabilities: take orders, track delivery, process payment.</span></div>
-                </div>
-                <div className="max-w-2xl mx-auto space-y-2 mb-4">
-                    <CalcBlock label="OUR ANNUAL TECH COST" formula="₹3,000/month x 12 months" result="= ₹36,000/year" />
-                    <CalcBlock label="TYPICAL STARTUP TECH COST" formula="₹1.5L/month x 12 months (conservative)" result="= ₹15-20,00,000/year" />
-                    <CalcBlock label="COST ADVANTAGE" formula="(₹18,00,000 - ₹36,000) / ₹18,00,000 x 100" result="= 98% cost savings on technology" />
-                </div>
-                <div className="flex flex-wrap gap-2 justify-center mb-4">
-                    <div className="neo-tag text-[8px] bg-[#F5F0E8]">Kotlin Frontend</div>
-                    <div className="neo-tag text-[8px] bg-[#F5F0E8]">Express.js Backend</div>
-                    <div className="neo-tag text-[8px] bg-[#F5F0E8]">Built by Rohit via Hitroo</div>
-                </div>
-                <div className="neo-card-flat p-3 max-w-3xl mx-auto">
-                    <span className="font-display text-xs text-[#1A1A1A] block mb-1">Seed Stage Plan (15-30 hubs)</span>
-                    <span className="font-mono text-[9px] text-[#4A4A4A]">Hire 1-2 developers INTO the existing codebase Rohit built. Onboarding is fast because the CEO knows every line of code. No knowledge transfer delays, no documentation gaps.</span>
-                </div>
-            </div>
-        </div>
-    );
-}
-
-export function SectionPricing() {
-    const tiers = [
-        { tier: 'Standard', price: '₹11/piece', mix: '75%', calc: '₹11 x 0.75', contribution: '₹8.25' },
-        { tier: 'Delicate', price: '₹18-20/piece', mix: '10%', calc: '₹19 x 0.10', contribution: '₹1.90' },
-        { tier: 'Saree/Suit', price: '₹30/piece', mix: '8%', calc: '₹30 x 0.08', contribution: '₹2.40' },
-        { tier: 'Aroma Add-on', price: '+₹3/piece', mix: '20% of all', calc: '₹3 x 0.20', contribution: '₹0.60' },
-    ];
-    return (
-        <div data-section="4" className="section-block">
-            <div className="section-reveal">
-                <SH num={4} tag="Pricing Structure" tagColor="coral" title="Multi-Tier Pricing." highlight="₹13.15 Blended Rate." />
-                <div className="table-scroll-wrapper max-w-3xl mx-auto mb-4">
-                    <table className="financial-table"><thead><tr><th>Tier</th><th>Price</th><th>Mix %</th><th>Calculation</th><th>Contribution to Blend</th></tr></thead>
-                        <tbody>
-                            {tiers.map((t, i) => (<tr key={i}><td className="font-bold">{t.tier}</td><td>{t.price}</td><td>{t.mix}</td><td className="text-[#8A8A8A]">{t.calc}</td><td className="font-bold">{t.contribution}</td></tr>))}
-                            <tr className="row-highlight"><td className="font-bold" colSpan={4}>BLENDED RATE = Sum of all contributions</td><td className="font-bold text-[#FF3366]">₹13.15</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-                <CalcBlock label="BLENDED RATE FORMULA" formula="Sum(Price x Mix%) = ₹8.25 + ₹1.90 + ₹2.40 + ₹0.60" result="= ₹13.15 per piece" />
-                <div className="neo-card-flat p-3 max-w-3xl mx-auto mt-4">
-                    <span className="font-display text-xs text-[#1A1A1A] block mb-2">Blended Rate Evolution Over Time</span>
-                    <div className="table-scroll-wrapper">
-                        <table className="financial-table"><thead><tr><th>Month</th><th>Blended Rate</th><th>Why</th></tr></thead>
+                <div className="neo-card p-3 max-w-3xl mx-auto mt-3">
+                    <span className="font-display text-xs text-[#1A1A1A] block mb-1">Cloud Infrastructure: ₹15,000/month</span>
+                    <span className="font-mono text-[9px] text-[#4A4A4A] block">Hosted on auto-scaling cloud (AWS/GCP). Real-time GPS tracking for all active riders, push notifications, payment processing, Maps API for routing. Infrastructure scales automatically — 10 orders or 500 orders, servers handle both. At low volume: ₹8-10K. At peak: ₹18-20K. Budgeted at ₹15K working average.</span>
+                    <div className="table-scroll-wrapper mt-2">
+                        <table className="financial-table"><thead><tr><th>Component</th><th>Cost Range</th></tr></thead>
                             <tbody>
-                                <tr><td>M1</td><td>₹12.00</td><td className="text-[#8A8A8A]">Mostly standard pieces, new customers, conservative mix</td></tr>
-                                <tr><td>M3</td><td>₹12.75</td><td className="text-[#8A8A8A]">Delicate and saree orders start increasing</td></tr>
-                                <tr><td>M5</td><td>₹13.15</td><td className="text-[#8A8A8A]">Full mix achieved, aroma adoption growing</td></tr>
-                                <tr><td>M7+</td><td>₹13.50</td><td className="text-[#8A8A8A]">Higher aroma uptake, more premium garments</td></tr>
-                                <tr className="row-highlight"><td>M10+ (Mature)</td><td className="font-bold">₹14.00</td><td>Mature customer base ordering more premium items</td></tr>
+                                <tr><td>Compute instances</td><td>₹4-5K</td></tr>
+                                <tr><td>Managed database</td><td>₹2-3K</td></tr>
+                                <tr><td>Maps/location API for rider tracking</td><td>₹2-4K</td></tr>
+                                <tr><td>SMS/OTP verification</td><td>₹1-2K</td></tr>
+                                <tr><td>Push notifications + storage + CDN + monitoring</td><td>₹2-3K</td></tr>
+                                <tr className="row-highlight"><td className="font-bold">Conservative Average</td><td className="font-bold">₹15,000</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -182,159 +101,142 @@ export function SectionPricing() {
     );
 }
 
-export function SectionHubOpex() {
-    const expenses = [
-        { n: 1, item: 'Store Rent (300-400 sq ft)', amt: '₹10,000', type: 'Fixed', note: 'Interior road, dark hub, no walk-in traffic needed. No main road premium.' },
-        { n: 2, item: 'Operator 1', amt: '₹12,000', type: 'Fixed', note: 'Machine operator, trained semi-skilled. Runs the steam press.' },
-        { n: 3, item: 'Operator 2 (from Day 1)', amt: '₹12,000', type: 'Fixed', note: 'Folds, quality checks, sorts garments. Required for 150 pcs/hr throughput.' },
-        { n: 4, item: 'Van Driver', amt: '₹12,000', type: 'Fixed', note: 'Pickup and delivery runs. Tata Ace, 40-50 km/day routes.' },
-        { n: 5, item: 'Staff Benefits/Insurance', amt: '₹2,000', type: 'Fixed', note: 'Festival bonus amortised monthly + accident insurance for all staff.' },
-        { n: 6, item: 'Electricity', amt: '₹6,000', type: 'Semi-var', note: 'Machine 3kW x 6hrs = 18 units x ₹7.5/unit = ₹4,500 + store lighting/fans ₹1,500.' },
-        { n: 7, item: 'Van Fuel', amt: '₹7,000', type: 'Variable', note: 'Tata Ace diesel. 40-50 km/day x 26 days. ₹87/L diesel, ~6 km/L.' },
-        { n: 8, item: 'Van Maintenance + Insurance', amt: '₹3,000', type: 'Fixed avg', note: 'Servicing ₹2,000/month avg + Insurance ₹1,000/month amortised.' },
-        { n: 9, item: 'Water', amt: '₹1,500', type: 'Variable', note: 'Steam machine consumes 30-60 litres/day depending on volume.' },
-        { n: 10, item: 'Aroma Supplies', amt: '₹1,000', type: 'Variable', note: '6-7 bottles/month at ₹150 each. Applied to 20% of orders.' },
-        { n: 11, item: 'Packaging & Consumables', amt: '₹3,000', type: 'Variable', note: 'Garment covers, bags, hangers, tags. Scales with volume.' },
-        { n: 12, item: 'Machine Consumables', amt: '₹1,000', type: 'Variable', note: 'Press pad replacement, descaling solution, lubricating oil.' },
-        { n: 13, item: 'Phone/Internet/CCTV', amt: '₹1,500', type: 'Fixed', note: 'Broadband ₹600 + phone recharge ₹400 + CCTV subscription ₹500.' },
-        { n: 14, item: 'Marketing Materials', amt: '₹1,500', type: 'Semi-var', note: 'Pamphlets printing, referral reward payouts, society board fees.' },
-        { n: 15, item: 'Office Maintenance', amt: '₹2,000', type: 'Fixed', note: 'Cleaning, minor repairs, pest control, miscellaneous upkeep.' },
-        { n: 16, item: 'Damage Compensation Reserve', amt: '₹5,000', type: 'Fixed', note: 'NEW in v5. 0.1% damage rate, ~13 pcs/month at 500/day, avg ₹300/pc compensation.' },
-        { n: 17, item: 'Misc/Contingency', amt: '₹1,000', type: 'Buffer', note: 'Unforeseen expenses buffer.' },
+/* ── SECTION 3: PRICING ── */
+export function SectionPricing() {
+    const prices = [
+        { service: 'Express', price: '₹30/piece', delivery: 'Under 1 hour' },
+        { service: 'Regular', price: '₹15/piece', delivery: 'Same day' },
+        { service: 'Express Saree/Silk', price: '₹75/piece', delivery: 'Under 1 hour' },
+        { service: 'Regular Saree/Silk', price: '₹50/piece', delivery: 'Same day' },
+        { service: 'Aroma add-on', price: '₹5/piece', delivery: 'Optional' },
+    ];
+    return (
+        <div data-section="3" className="section-block">
+            <div className="section-reveal">
+                <SH num={3} tag="Pricing" tagColor="pink" title="₹15 Regular. ₹30 Express." highlight="Sub-1-Hour Delivery." />
+                <div className="table-scroll-wrapper max-w-3xl mx-auto mb-4">
+                    <table className="financial-table"><thead><tr><th>Service</th><th>Price</th><th>Delivery Time</th></tr></thead>
+                        <tbody>{prices.map((p, i) => (<tr key={i}><td className="font-bold">{p.service}</td><td className="font-bold">{p.price}</td><td>{p.delivery}</td></tr>))}</tbody>
+                    </table>
+                </div>
+                <div className="neo-card-flat p-3 max-w-3xl mx-auto mb-3">
+                    <span className="font-mono text-[9px] text-[#4A4A4A]">Max 8-10 pieces per order. All deliveries by bike. No minimum order — pricing naturally pushes customers towards 3+ pieces.</span>
+                </div>
+                <div className="neo-card p-4 max-w-3xl mx-auto">
+                    <span className="font-display text-xs text-[#1A1A1A] block mb-2">Why These Prices Work</span>
+                    <span className="font-mono text-[9px] text-[#4A4A4A] block">Dhobi charges ₹10 with coal iron, burn risk, 2-day wait, zero accountability. UClean charges ₹40-60 with store walk-in. We are in between — better than dhobi, faster than both, cheaper than organised players. ₹15 for same-day machine-pressed doorstep delivery is a category that does not exist today. ₹30 for under-1-hour delivery has no competition at all.</span>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+/* ── SECTION 4: BLENDED RATE ── */
+export function SectionBlendedRate() {
+    const mix = [
+        { service: 'Regular ₹15', price: '₹15', share: '60%', contributes: '₹9.00' },
+        { service: 'Express ₹30', price: '₹30', share: '28%', contributes: '₹8.40' },
+        { service: 'Regular Saree ₹50', price: '₹50', share: '7%', contributes: '₹3.50' },
+        { service: 'Express Saree ₹75', price: '₹75', share: '5%', contributes: '₹3.75' },
+    ];
+    return (
+        <div data-section="4" className="section-block">
+            <div className="section-reveal">
+                <SH num={4} tag="Blended Rate" tagColor="coral" title="Weighted Average:" highlight="~₹25 Per Piece." />
+                <div className="neo-card-flat p-3 max-w-3xl mx-auto mb-4">
+                    <span className="font-mono text-[9px] text-[#4A4A4A]">Not every order is ₹15. Not every order is ₹30. Mix of services gives us a weighted average:</span>
+                </div>
+                <div className="table-scroll-wrapper max-w-3xl mx-auto mb-4">
+                    <table className="financial-table"><thead><tr><th>Service</th><th>Price</th><th>Share of Volume</th><th>Contributes</th></tr></thead>
+                        <tbody>
+                            {mix.map((m, i) => (<tr key={i}><td className="font-bold">{m.service}</td><td>{m.price}</td><td>{m.share}</td><td className="font-bold">{m.contributes}</td></tr>))}
+                            <tr className="row-highlight"><td className="font-bold">TOTAL</td><td></td><td>100%</td><td className="font-bold text-[#FF3366]">~₹25.00</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div className="max-w-2xl mx-auto">
+                    <CB label="UPSIDE" formula="Express could be 30-35% during morning/evening rush. Aroma add-on contributes another ₹0.50-0.75." result="Actual blended could be ₹26-27. We model at ₹25." />
+                </div>
+            </div>
+        </div>
+    );
+}
+
+/* ── SECTION 5: HUB SETUP ── */
+export function SectionHubSetup() {
+    const items = [
+        { item: 'Machine (industrial steam press, 150 pcs/hr, Coimbatore factory)', cost: '₹4,60,000' },
+        { item: 'Hub setup (electrical, flooring, racks, plumbing, work tables)', cost: '₹1,50,000' },
+        { item: 'Marketing (launch campaign, pamphlets, banners, demo days)', cost: '₹1,00,000' },
+        { item: 'Tech devices + initial supplies + rider garment bags', cost: '₹60,000' },
     ];
     return (
         <div data-section="5" className="section-block">
             <div className="section-reveal">
-                <SH num={5} tag="Hub-Level OPEX" tagColor="pink" title="₹81,500/month." highlight="17 Line Items. Every Rupee Accounted." />
-                <div className="table-scroll-wrapper max-w-5xl mx-auto mb-4">
-                    <table className="financial-table"><thead><tr><th>#</th><th>Expense</th><th>Amount</th><th>Type</th><th>Notes & Source</th></tr></thead>
+                <SH num={5} tag="Hub Setup" tagColor="pink" title="One-Time Cost:" highlight="₹7.7 Lakhs." />
+                <div className="table-scroll-wrapper max-w-3xl mx-auto mb-4">
+                    <table className="financial-table"><thead><tr><th>Item</th><th>Cost</th></tr></thead>
                         <tbody>
-                            {expenses.map((e) => (<tr key={e.n}><td>{e.n}</td><td>{e.item}</td><td className="font-bold">{e.amt}</td><td><span className={`neo-tag text-[6px] ${e.type === 'Variable' ? 'bg-[#FFE5DE]' : e.type === 'Fixed' ? 'bg-[#E0F0FA]' : e.type === 'Buffer' ? 'bg-[#FFF3D0]' : 'bg-[#EDE5FF]'}`}>{e.type}</span></td><td className="text-[#8A8A8A]">{e.note}</td></tr>))}
-                            <tr className="row-highlight"><td></td><td className="font-bold">HUB TOTAL</td><td className="font-bold text-[#FF3366]">₹81,500</td><td></td><td></td></tr>
+                            {items.map((it, i) => (<tr key={i}><td>{it.item}</td><td className="font-bold">{it.cost}</td></tr>))}
+                            <tr className="row-highlight"><td className="font-bold">TOTAL HUB CAPEX</td><td className="font-bold text-[#FF3366]">₹7,70,000</td></tr>
                         </tbody>
                     </table>
                 </div>
-                <h3 className="font-display text-sm text-center text-[#1A1A1A] mb-3">Damage Reserve Mathematics</h3>
-                <div className="max-w-2xl mx-auto space-y-2 mb-4">
-                    <CalcBlock label="STEAM PRESS DAMAGE RATE" formula="Industry benchmark: 0.1% (vs dhobi coal iron 2-5%)" result="Steam press is 20-50x safer than traditional ironing" />
-                    <CalcBlock label="MONTHLY PIECES AT SCALE" formula="500 pcs/day x 26 working days" result="= 13,000 pieces/month" />
-                    <CalcBlock label="DAMAGED PIECES PER MONTH" formula="0.1% x 13,000 pieces" result="= 13 damaged pieces/month" />
-                    <CalcBlock label="COMPENSATION COST" formula="13 pieces x ₹300 avg compensation per piece" result="= ₹3,900/month actual cost" />
-                    <CalcBlock label="BUDGETED AMOUNT" formula="₹3,900 actual + ₹1,100 buffer" result="= ₹5,000/month (₹1,100 safety margin)" />
-                </div>
-                <h3 className="font-display text-sm text-center text-[#1A1A1A] mb-3">Fixed vs Variable Cost Split</h3>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto">
-                    <div className="neo-card-blue p-3 text-center"><span className="stat-number text-lg text-[#1A1A1A]">₹64,000</span><span className="font-mono text-[8px] text-[#4A4A4A] block mt-1">FIXED COSTS/MONTH</span><span className="font-mono text-[7px] text-[#8A8A8A] block">Rent + staff + benefits + insurance + phone + maintenance + damage reserve</span></div>
-                    <div className="neo-card-peach p-3 text-center"><span className="stat-number text-lg text-[#1A1A1A]">₹17,500</span><span className="font-mono text-[8px] text-[#4A4A4A] block mt-1">VARIABLE COSTS/MONTH</span><span className="font-mono text-[7px] text-[#8A8A8A] block">At ~13,000 pcs/month base volume</span></div>
-                    <div className="neo-card-yellow p-3 text-center"><span className="stat-number text-lg text-[#1A1A1A]">₹1.35</span><span className="font-mono text-[8px] text-[#4A4A4A] block mt-1">VARIABLE COST/PIECE</span><span className="font-mono text-[7px] text-[#8A8A8A] block">₹17,500 / ~13,000 pieces</span></div>
-                </div>
-                <div className="neo-card-flat p-3 max-w-xl mx-auto mt-4 text-center">
-                    <span className="font-mono text-[9px] text-[#4A4A4A]">Policy: Any garment damaged is compensated immediately. No arguments, no delays. Customer trust is non-negotiable.</span>
+                <div className="neo-card-flat bg-[#F5F0E8] p-3 max-w-3xl mx-auto">
+                    <span className="font-mono text-[9px] text-[#1A1A1A] block">No van. No vehicle purchase. Riders use their own bikes. This alone saves ₹3L compared to traditional delivery models.</span>
                 </div>
             </div>
         </div>
     );
 }
 
-export function SectionOverhead() {
-    const items = [
-        { n: 1, item: 'Rohit (CEO/CTO)', amt: '₹20,000', note: 'Strategy, tech (builds app via Hitroo), finance, investor relations' },
-        { n: 2, item: 'Murahari (Operations)', amt: '₹15,000', note: 'Hub supervision, quality control, daily ops management' },
-        { n: 3, item: 'Vibhav (Marketing)', amt: '₹15,000', note: 'Door-to-door acquisition, PG partnerships, field marketing' },
-        { n: 4, item: 'Software & Servers', amt: '₹3,000', note: 'Hosting, SMS credits, payment gateway. Rohit builds the app — this is the ENTIRE tech budget.' },
-        { n: 5, item: 'CA / Accounting', amt: '₹2,500', note: 'Monthly bookkeeping, GST filing, compliance' },
-        { n: 6, item: 'Company Licenses', amt: '₹1,000', note: 'Trade license, Shops & Establishment Act, annual renewals amortised' },
+/* ── SECTION 6: MONTHLY RUNNING COST ── */
+export function SectionRunningCost() {
+    const fixed = [
+        { item: 'Rent (dark hub, interior road, 300 sq ft)', cost: '₹10,000' },
+        { item: 'Two operators (₹12K each)', cost: '₹24,000' },
+        { item: 'Staff benefits + internet + CCTV + maintenance + marketing + misc', cost: '₹7,500' },
+    ];
+    const overhead = [
+        { item: 'Rohit (CEO/CTO)', cost: '₹20,000' },
+        { item: 'Murahari (Operations)', cost: '₹15,000' },
+        { item: 'Vibhav (Growth)', cost: '₹15,000' },
+        { item: 'Cloud infrastructure (auto-scaling)', cost: '₹15,000' },
+        { item: 'CA/Accounting', cost: '₹2,500' },
+        { item: 'Licenses/registrations', cost: '₹1,000' },
     ];
     return (
         <div data-section="6" className="section-block">
             <div className="section-reveal">
-                <SH num={6} tag="Company-Level Overhead" tagColor="coral" title="₹56,500/month." highlight="Flat. 1 Hub or 10 Hubs." />
-                <div className="table-scroll-wrapper max-w-4xl mx-auto mb-4">
-                    <table className="financial-table"><thead><tr><th>#</th><th>Expense</th><th>Amount</th><th>Notes</th></tr></thead>
+                <SH num={6} tag="Monthly Running Cost" tagColor="coral" title="Fixed ₹41,500. Variable ~₹5.20/pc." highlight="Overhead ₹68,500." />
+
+                <h3 className="font-display text-sm text-center text-[#1A1A1A] mb-3">Hub Fixed Costs: ₹41,500/month</h3>
+                <div className="table-scroll-wrapper max-w-3xl mx-auto mb-4">
+                    <table className="financial-table"><thead><tr><th>Item</th><th>Monthly Cost</th></tr></thead>
                         <tbody>
-                            {items.map((e) => (<tr key={e.n}><td>{e.n}</td><td>{e.item}</td><td className="font-bold">{e.amt}</td><td className="text-[#8A8A8A]">{e.note}</td></tr>))}
-                            <tr className="row-highlight"><td></td><td className="font-bold">COMPANY TOTAL</td><td className="font-bold text-[#FF3366]">₹56,500</td><td>Stays flat regardless of hub count</td></tr>
+                            {fixed.map((f, i) => (<tr key={i}><td>{f.item}</td><td className="font-bold">{f.cost}</td></tr>))}
+                            <tr className="row-highlight"><td className="font-bold">TOTAL HUB FIXED</td><td className="font-bold text-[#FF3366]">₹41,500</td></tr>
                         </tbody>
                     </table>
                 </div>
-                <h3 className="font-display text-sm text-center text-[#1A1A1A] mb-3">Total Monthly Cost by Hub Count</h3>
-                <div className="max-w-2xl mx-auto space-y-2">
-                    <CalcBlock label="1 HUB TOTAL MONTHLY COST" formula="Hub OPEX ₹81,500 + Company Overhead ₹56,500" result="= ₹1,38,000/month" />
-                    <CalcBlock label="2 HUBS TOTAL MONTHLY COST" formula="(₹81,500 x 2) + ₹56,500 = ₹1,63,000 + ₹56,500" result="= ₹2,19,500/month" />
-                    <CalcBlock label="3 HUBS TOTAL MONTHLY COST" formula="(₹81,500 x 3) + ₹56,500 = ₹2,44,500 + ₹56,500" result="= ₹3,01,000/month" />
-                    <CalcBlock label="OVERHEAD PER HUB (1 HUB)" formula="₹56,500 / 1" result="= ₹56,500 per hub" />
-                    <CalcBlock label="OVERHEAD PER HUB (3 HUBS)" formula="₹56,500 / 3" result="= ₹18,833 per hub (66% reduction)" />
-                    <CalcBlock label="OVERHEAD PER HUB (10 HUBS)" formula="₹56,500 / 10" result="= ₹5,650 per hub (90% reduction)" />
+                <div className="neo-card-flat p-3 max-w-3xl mx-auto mb-4">
+                    <span className="font-mono text-[9px] text-[#4A4A4A]">This is everything we pay even if we do zero orders in a month.</span>
                 </div>
-            </div>
-        </div>
-    );
-}
 
-export function SectionUnitEconomics() {
-    return (
-        <div data-section="7" className="section-block">
-            <div className="section-reveal">
-                <SH num={7} tag="Unit Economics" tagColor="pink" title="89.7% Contribution Margin." highlight="Built to Scale." />
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-3xl mx-auto mb-4">
-                    {[
-                        { label: 'BLENDED RATE', value: '₹13.15', sub: 'per piece', color: 'neo-card-yellow' },
-                        { label: 'VARIABLE COST', value: '₹1.35', sub: 'per piece', color: 'neo-card-peach' },
-                        { label: 'CONTRIBUTION MARGIN', value: '₹11.80', sub: 'per piece (89.7%)', color: 'neo-card-mint' },
-                        { label: 'ELECTRICITY/PIECE', value: '₹0.27', sub: '27 paisa', color: 'neo-card-blue' },
-                        { label: 'MACHINE THROUGHPUT', value: '150 pcs/hr', sub: '2 operators', color: 'neo-card-lavender' },
-                        { label: 'MACHINE POWER', value: '4 units/hr', sub: '₹7-8 per unit', color: 'neo-card-flat bg-[#F5F0E8]' },
-                    ].map((m, i) => (
-                        <div key={i} className={`${m.color} p-3 text-center`}>
-                            <span className="stat-number text-lg sm:text-xl text-[#1A1A1A]">{m.value}</span>
-                            <span className="font-mono text-[7px] text-[#4A4A4A] block mt-1">{m.label}</span>
-                            <span className="font-mono text-[7px] text-[#8A8A8A] block">{m.sub}</span>
-                        </div>
-                    ))}
-                </div>
+                <h3 className="font-display text-sm text-center text-[#1A1A1A] mb-3">Variable Cost: ~₹5.20 Per Piece</h3>
                 <div className="max-w-2xl mx-auto space-y-2 mb-4">
-                    <CalcBlock label="CONTRIBUTION MARGIN" formula="Blended Rate - Variable Cost = ₹13.15 - ₹1.35" result="= ₹11.80 per piece" />
-                    <CalcBlock label="CONTRIBUTION MARGIN %" formula="₹11.80 / ₹13.15 x 100" result="= 89.7%" />
-                    <CalcBlock label="ELECTRICITY PER PIECE" formula="Machine 4 units/hr / 150 pcs/hr x ₹7.50/unit" result="= ₹0.20 per piece (machine only). Store overhead adds to ₹0.27 total." />
-                    <CalcBlock label="LTV (REGULAR FAMILY)" formula="Monthly Revenue x Retention = ₹658/month x 24 months" result="= ₹15,792 lifetime value" />
-                    <CalcBlock label="MONTHLY REVENUE PER FAMILY" formula="50 pieces/month x ₹13.15 blended rate" result="= ₹657.50 (~₹658)" />
-                    <CalcBlock label="CAC (BLENDED)" formula="Marketing spend / Customers acquired = ~₹18,500 / ~46 customers" result="= ₹400 per customer (door-to-door, not digital ads)" />
-                    <CalcBlock label="LTV:CAC RATIO" formula="₹15,792 / ₹400" result="= 39.5x (benchmark: 3x is considered healthy)" />
-                    <CalcBlock label="CAC PAYBACK PERIOD" formula="CAC / Monthly Contribution = ₹400 / (₹658 x 89.7%)" result="= ₹400 / ₹590 = 0.68 months = ~20 days" />
+                    <CB label="RIDER COST" formula="Freelancer rider: ~₹4.00/piece (km-based pricing, ₹8-15 per trip based on distance, max ₹15 cap)" result="~₹4.00 per piece. Only exists when an order exists. No orders = no rider payments." />
+                    <CB label="OTHER VARIABLE" formula="Electricity + water + packaging + consumables + damage reserve" result="~₹1.20 per piece" />
+                    <CB label="TOTAL VARIABLE" formula="₹4.00 + ₹1.20" result="= ₹5.20 per piece" />
                 </div>
-            </div>
-        </div>
-    );
-}
 
-export function SectionBreakeven() {
-    const rates = [
-        { rate: '₹12.00 (M1)', cm: '₹10.65', hubCalc: '₹64,000/₹10.65/26', hub: '231/day', coCalc: '₹120,500/₹10.65/26', co: '435/day' },
-        { rate: '₹12.50', cm: '₹11.15', hubCalc: '₹64,000/₹11.15/26', hub: '221/day', coCalc: '₹120,500/₹11.15/26', co: '416/day' },
-        { rate: '₹13.00', cm: '₹11.65', hubCalc: '₹64,000/₹11.65/26', hub: '211/day', coCalc: '₹120,500/₹11.65/26', co: '398/day' },
-        { rate: '₹13.15 (Base)', cm: '₹11.80', hubCalc: '₹64,000/₹11.80/26', hub: '209/day', coCalc: '₹120,500/₹11.80/26', co: '393/day' },
-        { rate: '₹13.50', cm: '₹12.15', hubCalc: '₹64,000/₹12.15/26', hub: '203/day', coCalc: '₹120,500/₹12.15/26', co: '382/day' },
-        { rate: '₹14.00', cm: '₹12.65', hubCalc: '₹64,000/₹12.65/26', hub: '195/day', coCalc: '₹120,500/₹12.65/26', co: '367/day' },
-        { rate: '₹15.00 (Premium)', cm: '₹13.65', hubCalc: '₹64,000/₹13.65/26', hub: '180/day', coCalc: '₹120,500/₹13.65/26', co: '340/day' },
-    ];
-    return (
-        <div data-section="8" className="section-block">
-            <div className="section-reveal">
-                <SH num={8} tag="Breakeven Analysis" tagColor="coral" title="209 pcs/day Hub Breakeven." highlight="14% Machine Utilisation." />
-                <div className="max-w-2xl mx-auto space-y-2 mb-4">
-                    <CalcBlock label="HUB-LEVEL BREAKEVEN FORMULA" formula="Hub Fixed Costs / Contribution Margin per piece / 26 working days" result="= ₹64,000 / ₹11.80 / 26 = 209 pieces/day" />
-                    <CalcBlock label="HUB BREAKEVEN IN PIECES/MONTH" formula="₹64,000 / ₹11.80" result="= 5,424 pieces/month" />
-                    <CalcBlock label="MACHINE TIME AT BREAKEVEN" formula="209 pieces / 150 pcs per hour" result="= 1.4 hours of machine time per day" />
-                    <CalcBlock label="MACHINE UTILISATION AT BREAKEVEN" formula="1.4 hours / 10 hours available per day x 100" result="= 14% utilisation. Machine runs 10 hrs/day, breakeven needs only 1.4 hrs." />
-                </div>
-                <div className="max-w-2xl mx-auto space-y-2 mb-4">
-                    <CalcBlock label="COMPANY-LEVEL BREAKEVEN FORMULA" formula="(Hub Fixed + Company Overhead) / CM per piece / 26 days" result="= (₹64,000 + ₹56,500) / ₹11.80 / 26 = 393 pieces/day" />
-                    <CalcBlock label="COMPANY BREAKEVEN IN PIECES/MONTH" formula="₹1,20,500 / ₹11.80" result="= 10,212 pieces/month. Achievable by Month 5-6." />
-                </div>
-                <h3 className="font-display text-sm text-center text-[#1A1A1A] mb-3">Breakeven at Different Blended Rates</h3>
-                <div className="table-scroll-wrapper max-w-4xl mx-auto">
-                    <table className="financial-table"><thead><tr><th>Blended Rate</th><th>CM (Rate - ₹1.35)</th><th>Hub BE/day</th><th>Company BE/day</th></tr></thead>
-                        <tbody>{rates.map((r, i) => (<tr key={i} className={r.rate.includes('Base') ? 'row-highlight' : ''}><td>{r.rate}</td><td>{r.cm}</td><td>{r.hub}</td><td>{r.co}</td></tr>))}</tbody>
+                <h3 className="font-display text-sm text-center text-[#1A1A1A] mb-3">Company Overhead: ₹68,500/month</h3>
+                <div className="table-scroll-wrapper max-w-3xl mx-auto">
+                    <table className="financial-table"><thead><tr><th>Item</th><th>Monthly Cost</th></tr></thead>
+                        <tbody>
+                            {overhead.map((o, i) => (<tr key={i}><td>{o.item}</td><td className="font-bold">{o.cost}</td></tr>))}
+                            <tr className="row-highlight"><td className="font-bold">TOTAL COMPANY OVERHEAD</td><td className="font-bold text-[#FF3366]">₹68,500</td></tr>
+                        </tbody>
                     </table>
                 </div>
             </div>
@@ -342,152 +244,78 @@ export function SectionBreakeven() {
     );
 }
 
-export function SectionCapex() {
-    const hub1 = [
-        { item: 'Industrial Steam Press Machine', amt: '₹4,60,000', spec: '5-foot, commercial grade, 150 pcs/hr capacity, 4 units power/hr, 2-year warranty. Supplier-verified by Murahari at Coimbatore factory.' },
-        { item: 'Tata Ace Gold (New)', amt: '₹3,00,000', spec: 'On-road price, diesel, 750kg payload. New vehicle with warranty for Hub 1 reliability.' },
-        { item: 'Store Setup', amt: '₹1,50,000', spec: '3-month deposit ₹30K + interior work ₹50K + racks/shelving ₹30K + billing counter ₹15K + signage ₹25K.' },
-        { item: 'Launch Marketing', amt: '₹1,00,000', spec: 'Door-to-door materials, society banners, WhatsApp campaign, launch promos, social media setup.' },
-        { item: 'Technology Infrastructure', amt: '₹30,000', spec: 'Server 6-month prepaid, domain/SSL, payment gateway setup, SMS credits bulk purchase.' },
-        { item: 'Packaging & Supplies', amt: '₹20,000', spec: 'Initial stock: garment covers, hangers, tags, aroma bottles, bags.' },
-    ];
-    const comparison = [
-        { item: 'Machine', h1: '₹4,60,000', h23: '₹4,60,000', saving: '₹0', why: 'No compromise on machine quality. Same supplier, same specs.' },
-        { item: 'Van', h1: '₹3,00,000', h23: '₹1,50,000-2,00,000', saving: '₹1,00,000-1,50,000', why: 'Used Tata Ace (2-3 years old). By Hub 2 we know mechanics, know what to inspect. Less breakdown risk with experience.' },
-        { item: 'Store Setup', h1: '₹1,50,000', h23: '₹1,50,000', saving: '₹0', why: 'Same requirements: electrical, plumbing, flooring, racks.' },
-        { item: 'Marketing', h1: '₹1,00,000', h23: '₹50,000', saving: '₹50,000', why: 'Templates/designs exist. Hub 1 customers refer to new area. Word of mouth pre-seeds expansion. Less cold marketing.' },
-        { item: 'Tech', h1: '₹30,000', h23: '₹10,000', saving: '₹20,000', why: 'App already built. Systems set up. Just need one tablet and maybe a printer.' },
-        { item: 'Supplies', h1: '₹20,000', h23: '₹20,000', saving: '₹0', why: 'Same initial stock needs.' },
+/* ── SECTION 7: CONTRIBUTION MARGIN ── */
+export function SectionContributionMargin() {
+    return (
+        <div data-section="7" className="section-block">
+            <div className="section-reveal">
+                <SH num={7} tag="Contribution Margin" tagColor="pink" title="₹19.80 Per Piece." highlight="79% Margin." />
+                <div className="max-w-2xl mx-auto space-y-2 mb-4">
+                    <CB label="REVENUE PER PIECE (BLENDED)" formula="Weighted average across Express, Regular, Saree, Aroma" result="= ₹25.00" />
+                    <CB label="VARIABLE COST PER PIECE" formula="Rider ₹4.00 + Electricity/water/packaging/consumables/damage ₹1.20" result="= ₹5.20" />
+                    <CB label="CONTRIBUTION PER PIECE" formula="₹25.00 - ₹5.20" result="= ₹19.80" />
+                    <CB label="CONTRIBUTION MARGIN %" formula="₹19.80 / ₹25.00" result="= 79.2%" />
+                </div>
+                <div className="neo-card p-4 max-w-3xl mx-auto mb-3">
+                    <span className="font-display text-xs text-[#1A1A1A] block mb-2">What This Means</span>
+                    <span className="font-mono text-[9px] text-[#4A4A4A] block">Out of every ₹100 earned, ₹79 goes towards paying rent, operators, and eventually profit. Only ₹21 is consumed by the delivery and pressing of that specific piece. This number does not change with volume. Whether we do 80 pieces or 800 pieces per day, each piece contributes ₹19.80. That is what makes this scalable.</span>
+                </div>
+                <div className="neo-card-flat bg-[#F5F0E8] p-3 max-w-3xl mx-auto">
+                    <span className="font-mono text-[8px] tracking-wider text-[#8A8A8A] block">STRESS TEST</span>
+                    <span className="font-mono text-[9px] text-[#4A4A4A] block mt-1">Even if real variable costs turn out to be ₹7-8 per piece, contribution margin is still 68-72%. The model works across a wide range.</span>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+/* ── SECTION 8: BREAKEVEN ── */
+export function SectionBreakeven() {
+    return (
+        <div data-section="8" className="section-block">
+            <div className="section-reveal">
+                <SH num={8} tag="Breakeven" tagColor="coral" title="Hub: 81 Pieces/Day." highlight="Company: 214 Pieces/Day." />
+                <div className="max-w-2xl mx-auto space-y-2 mb-4">
+                    <CB label="HUB BREAKEVEN" formula="Hub fixed costs / Contribution per piece = ₹41,500 / ₹19.80" result="= 2,096 pieces/month = 81 pieces per day (26 working days)" />
+                    <CB label="WHAT IS 81 PIECES" formula="~14 orders. ~40 households. In an area with 50,000+ households." result="0.08% of the addressable neighbourhood." />
+                    <CB label="COMPANY BREAKEVEN" formula="(Hub fixed ₹41,500 + Overhead ₹68,500) / ₹19.80 = ₹1,10,000 / ₹19.80" result="= 5,556 pieces/month = 214 pieces per day" />
+                    <CB label="WHAT IS 214 PIECES" formula="~36 orders. ~107 households. Under 0.2% of the area." result="Achievable by Month 3 in the projection." />
+                </div>
+                <div className="neo-card-flat bg-[#F5F0E8] p-3 max-w-3xl mx-auto">
+                    <span className="font-mono text-[8px] tracking-wider text-[#8A8A8A] block">STRESS TEST</span>
+                    <span className="font-mono text-[9px] text-[#4A4A4A] block mt-1">Even if costs are 30% higher than projected, company breakeven moves to ~275 pieces per day. Still achievable by Month 4.</span>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+/* ── SECTION 9: 12-MONTH PROJECTION ── */
+export function SectionProjection() {
+    const months = [
+        { m: '1', pcs: '80', rev: '₹52,000', cost: '₹1,21,000', pl: '-₹69,000' },
+        { m: '2', pcs: '150', rev: '₹97,500', cost: '₹1,30,000', pl: '-₹32,500' },
+        { m: '3', pcs: '220', rev: '₹1,43,000', cost: '₹1,40,000', pl: '+₹3,000' },
+        { m: '4', pcs: '300', rev: '₹1,95,000', cost: '₹1,51,000', pl: '+₹44,000' },
+        { m: '6', pcs: '450', rev: '₹2,92,500', cost: '₹1,70,000', pl: '+₹1,22,500' },
+        { m: '9', pcs: '600', rev: '₹3,90,000', cost: '₹1,91,000', pl: '+₹1,99,000' },
+        { m: '12', pcs: '700', rev: '₹4,55,000', cost: '₹2,05,000', pl: '+₹2,50,000' },
     ];
     return (
         <div data-section="9" className="section-block">
             <div className="section-reveal">
-                <SH num={9} tag="Hub 1 CAPEX" tagColor="pink" title="₹10,60,000 Total." highlight="Every Item Supplier-Verified." />
+                <SH num={9} tag="12-Month Projection" tagColor="pink" title="Month 3 Profitable." highlight="Month 12: ₹2.5L/Month Profit." />
                 <div className="table-scroll-wrapper max-w-4xl mx-auto mb-4">
-                    <table className="financial-table"><thead><tr><th>Item</th><th>Amount</th><th>Specification & Source</th></tr></thead>
-                        <tbody>
-                            {hub1.map((e, i) => (<tr key={i}><td>{e.item}</td><td className="font-bold">{e.amt}</td><td className="text-[#8A8A8A]">{e.spec}</td></tr>))}
-                            <tr className="row-highlight"><td className="font-bold">TOTAL HUB 1 CAPEX</td><td className="font-bold text-[#FF3366]">₹10,60,000</td><td></td></tr>
-                        </tbody>
+                    <table className="financial-table"><thead><tr><th>Month</th><th>Pieces/Day</th><th>Monthly Revenue</th><th>Monthly Cost</th><th>Profit/Loss</th></tr></thead>
+                        <tbody>{months.map((m, i) => (
+                            <tr key={i} className={m.pl.startsWith('+') ? 'row-positive' : 'row-negative'}>
+                                <td className="font-bold">{m.m}</td><td>{m.pcs}</td><td>{m.rev}</td><td>{m.cost}</td><td className="font-bold">{m.pl}</td>
+                            </tr>
+                        ))}</tbody>
                     </table>
                 </div>
-                <h3 className="font-display text-sm text-center text-[#1A1A1A] mb-3">Hub 1 vs Hub 2/3 CAPEX Comparison</h3>
-                <div className="table-scroll-wrapper max-w-5xl mx-auto mb-4">
-                    <table className="financial-table"><thead><tr><th>Item</th><th>Hub 1</th><th>Hub 2/3</th><th>Saving</th><th>Why Cheaper</th></tr></thead>
-                        <tbody>
-                            {comparison.map((c, i) => (<tr key={i}><td className="font-bold">{c.item}</td><td>{c.h1}</td><td>{c.h23}</td><td className="row-positive font-bold">{c.saving}</td><td className="text-[#8A8A8A]">{c.why}</td></tr>))}
-                            <tr className="row-highlight"><td className="font-bold">TOTAL</td><td className="font-bold">₹10,60,000</td><td className="font-bold">₹8,90,000</td><td className="font-bold text-[#4CAF50]">₹1,70,000</td><td></td></tr>
-                        </tbody>
-                    </table>
-                </div>
-                <CalcBlock label="SAVINGS OVER 2 ADDITIONAL HUBS" formula="₹1,70,000 x 2 hubs" result="= ₹3,40,000 saved. Meaningful when total raise is ₹50L." />
-            </div>
-        </div>
-    );
-}
-
-export function SectionHubPL() {
-    const months = [
-        { m: 'M1', pcs: 150, rate: '12.00', rev: '46,800', opex: '72,750', profit: '-25,950', cum: '-25,950' },
-        { m: 'M2', pcs: 200, rate: '12.25', rev: '63,700', opex: '75,000', profit: '-11,300', cum: '-37,250' },
-        { m: 'M3', pcs: 260, rate: '12.75', rev: '86,190', opex: '77,700', profit: '+8,490', cum: '-28,760' },
-        { m: 'M4', pcs: 310, rate: '13.00', rev: '1,04,780', opex: '79,950', profit: '+24,830', cum: '-3,930' },
-        { m: 'M5', pcs: 370, rate: '13.15', rev: '1,26,529', opex: '82,500', profit: '+44,029', cum: '+40,099' },
-        { m: 'M6', pcs: 420, rate: '13.30', rev: '1,45,236', opex: '84,200', profit: '+61,036', cum: '+1,01,135' },
-        { m: 'M7', pcs: 450, rate: '13.40', rev: '1,56,780', opex: '85,200', profit: '+71,580', cum: '+1,72,715' },
-        { m: 'M8', pcs: 480, rate: '13.50', rev: '1,68,480', opex: '86,200', profit: '+82,280', cum: '+2,54,995' },
-        { m: 'M9', pcs: 500, rate: '13.50', rev: '1,75,500', opex: '87,000', profit: '+88,500', cum: '+3,43,495' },
-        { m: 'M10', pcs: 530, rate: '13.50', rev: '1,86,030', opex: '88,200', profit: '+97,830', cum: '+4,41,325' },
-        { m: 'M11', pcs: 550, rate: '13.50', rev: '1,92,885', opex: '89,000', profit: '+1,03,885', cum: '+5,45,210' },
-        { m: 'M12', pcs: 570, rate: '13.50', rev: '1,99,914', opex: '89,800', profit: '+1,10,114', cum: '+6,55,324' },
-    ];
-    return (
-        <div data-section="10" className="section-block">
-            <div className="section-reveal">
-                <SH num={10} tag="Hub-Level P&L" tagColor="coral" title="12-Month Projection." highlight="Hub Profitable Month 3." />
-                <div className="neo-card-flat p-3 max-w-3xl mx-auto mb-4">
-                    <span className="font-display text-xs text-[#1A1A1A] block mb-1">Revenue Calculation Formula</span>
-                    <span className="font-mono text-[9px] text-[#4A4A4A]">Monthly Revenue = Pieces/Day x Blended Rate x 26 working days. Example M1: 150 x ₹12.00 x 26 = ₹46,800</span>
-                </div>
-                <div className="table-scroll-wrapper max-w-5xl mx-auto mb-4">
-                    <table className="financial-table"><thead><tr><th>Month</th><th>Pcs/Day</th><th>Blended ₹</th><th>Revenue</th><th>Hub OPEX</th><th>Hub Profit</th><th>Cumulative</th></tr></thead>
-                        <tbody>{months.map((r, i) => (<tr key={i} className={r.profit.startsWith('+') ? 'row-positive' : 'row-negative'}><td className="font-bold">{r.m}</td><td>{r.pcs}</td><td>{r.rate}</td><td>₹{r.rev}</td><td>₹{r.opex}</td><td className="font-bold">₹{r.profit}</td><td>₹{r.cum}</td></tr>))}</tbody>
-                    </table>
-                </div>
-                <h3 className="font-display text-sm text-center text-[#1A1A1A] mb-3">Profit at Different Volume Levels (Same Machine, No Additional CAPEX)</h3>
-                <div className="max-w-2xl mx-auto space-y-2">
-                    <CalcBlock label="570 PCS/DAY (STEADY STATE)" formula="(₹11.80 x 570 x 26) - ₹64,000 fixed" result="= ₹1,74,876 - ₹64,000 = ₹1,10,876/month (55% margin)" />
-                    <CalcBlock label="1,000 PCS/DAY" formula="(₹11.80 x 1,000 x 26) - ₹64,000 fixed" result="= ₹3,06,800 - ₹64,000 = ₹2,42,800/month" />
-                    <CalcBlock label="1,500 PCS/DAY (FULL CAPACITY)" formula="(₹11.80 x 1,500 x 26) - ₹64,000 fixed" result="= ₹4,60,200 - ₹64,000 = ₹3,96,200/month" />
-                </div>
-            </div>
-        </div>
-    );
-}
-
-export function SectionCompanyPL() {
-    const months = [
-        { m: 'M1', rev: '46,800', hub: '72,750', co: '56,500', total: '1,29,250', net: '-82,450', cum: '-82,450' },
-        { m: 'M2', rev: '63,700', hub: '75,000', co: '56,500', total: '1,31,500', net: '-67,800', cum: '-1,50,250' },
-        { m: 'M3', rev: '86,190', hub: '77,700', co: '56,500', total: '1,34,200', net: '-48,010', cum: '-1,98,260' },
-        { m: 'M4', rev: '1,04,780', hub: '79,950', co: '56,500', total: '1,36,450', net: '-31,670', cum: '-2,29,930' },
-        { m: 'M5', rev: '1,26,529', hub: '82,500', co: '56,500', total: '1,39,000', net: '-12,471', cum: '-2,42,401' },
-        { m: 'M6', rev: '1,45,236', hub: '84,200', co: '56,500', total: '1,40,700', net: '+4,536', cum: '-2,37,865' },
-        { m: 'M7', rev: '1,56,780', hub: '85,200', co: '56,500', total: '1,41,700', net: '+15,080', cum: '-2,22,785' },
-        { m: 'M8', rev: '1,68,480', hub: '86,200', co: '56,500', total: '1,42,700', net: '+25,780', cum: '-1,97,005' },
-        { m: 'M9', rev: '1,75,500', hub: '87,000', co: '56,500', total: '1,43,500', net: '+32,000', cum: '-1,65,005' },
-        { m: 'M10', rev: '1,86,030', hub: '88,200', co: '56,500', total: '1,44,700', net: '+41,330', cum: '-1,23,675' },
-        { m: 'M11', rev: '1,92,885', hub: '89,000', co: '56,500', total: '1,45,500', net: '+47,385', cum: '-76,290' },
-        { m: 'M12', rev: '1,99,914', hub: '89,800', co: '56,500', total: '1,46,300', net: '+53,614', cum: '-22,676' },
-    ];
-    return (
-        <div data-section="11" className="section-block">
-            <div className="section-reveal">
-                <SH num={11} tag="Company-Level P&L" tagColor="pink" title="12-Month Projection." highlight="Company Profitable Month 5-6." />
-                <div className="table-scroll-wrapper max-w-5xl mx-auto mb-4">
-                    <table className="financial-table"><thead><tr><th>Month</th><th>Revenue</th><th>Hub OPEX</th><th>Co. Overhead</th><th>Total OPEX</th><th>Net Profit</th><th>Cumulative</th></tr></thead>
-                        <tbody>{months.map((r, i) => (<tr key={i} className={r.net.startsWith('+') ? 'row-positive' : 'row-negative'}><td className="font-bold">{r.m}</td><td>₹{r.rev}</td><td>₹{r.hub}</td><td>₹{r.co}</td><td>₹{r.total}</td><td className="font-bold">₹{r.net}</td><td>₹{r.cum}</td></tr>))}</tbody>
-                    </table>
-                </div>
-                <div className="max-w-2xl mx-auto space-y-2">
-                    <CalcBlock label="M12 RUN RATE (ANNUALISED)" formula="₹53,614/month x 12" result="= ₹6,43,368 annualised profit" />
-                    <CalcBlock label="PEAK CUMULATIVE LOSS" formula="Maximum negative cumulative at Month 5" result="= ₹2,42,401 (fully recovered by ~Month 12)" />
-                    <CalcBlock label="YEAR 1 TOTAL CASH CONSUMED" formula="₹10,60,000 CAPEX + ~₹2,00,000 net operating loss" result="= ₹12,60,000 total (25.2% of ₹50L raise)" />
-                </div>
-            </div>
-        </div>
-    );
-}
-
-export function SectionCashFlow() {
-    const rows = [
-        { m: 'Day 0', event: 'Investment received', flow: '+50,00,000', bal: '₹50,00,000' },
-        { m: 'M1', event: 'Hub 1 CAPEX (₹10,60,000) + Operations (₹82,450 loss)', flow: '-11,42,450', bal: '₹38,57,550' },
-        { m: 'M2', event: 'Operations — ramping volume', flow: '-67,800', bal: '₹37,89,750' },
-        { m: 'M3', event: 'Operations — hub turns profitable', flow: '-48,010', bal: '₹37,41,740' },
-        { m: 'M4', event: 'Operations — losses shrinking', flow: '-31,670', bal: '₹37,10,070' },
-        { m: 'M5', event: 'Peak loss month — smallest operating loss', flow: '-12,471', bal: '₹36,97,599' },
-        { m: 'M6', event: 'Company turns profitable', flow: '+4,536', bal: '₹37,02,135' },
-        { m: 'M7', event: 'Profits growing month-on-month', flow: '+15,080', bal: '₹37,17,215' },
-        { m: 'M8', event: 'Steady growth in volume and rate', flow: '+25,780', bal: '₹37,42,995' },
-        { m: 'M9', event: 'Hub 1 reaching maturity', flow: '+32,000', bal: '₹37,74,995' },
-        { m: 'M10', event: 'Strong operations, stable team', flow: '+41,330', bal: '₹38,16,325' },
-        { m: 'M11', event: 'Building consistent profits', flow: '+47,385', bal: '₹38,63,710' },
-        { m: 'M12', event: 'Year 1 complete', flow: '+53,614', bal: '₹39,17,324' },
-    ];
-    return (
-        <div data-section="12" className="section-block">
-            <div className="section-reveal">
-                <SH num={12} tag="Cash Flow Model" tagColor="coral" title="Bank Balance Tracker." highlight="Never Drops Below ₹37L." />
-                <div className="table-scroll-wrapper max-w-5xl mx-auto mb-4">
-                    <table className="financial-table"><thead><tr><th>Month</th><th>Event</th><th>Net Flow</th><th>Bank Balance</th></tr></thead>
-                        <tbody>{rows.map((r, i) => (<tr key={i} className={r.flow.startsWith('+') && i > 0 ? 'row-positive' : i > 0 ? 'row-negative' : ''}><td className="font-bold">{r.m}</td><td>{r.event}</td><td className="font-bold">₹{r.flow}</td><td className="font-bold">{r.bal}</td></tr>))}</tbody>
-                    </table>
-                </div>
-                <div className="max-w-2xl mx-auto space-y-2">
-                    <CalcBlock label="YEAR 1 END BANK BALANCE" formula="₹50,00,000 - ₹10,60,000 CAPEX - ₹2,42,401 operating losses + ₹2,19,725 profits (M6-M12)" result="= ~₹39,17,324 (76-78% of invested capital preserved)" />
-                    <CalcBlock label="LOWEST BANK BALANCE" formula="Occurs at Month 5 after all operating losses before profitability" result="= ₹36,97,599 (never drops below ₹37L)" />
-                    <CalcBlock label="CAPITAL PRESERVATION RATE" formula="₹39,17,324 / ₹50,00,000 x 100" result="= 78.3% of capital preserved after Year 1" />
+                <div className="neo-card-flat p-3 max-w-xl mx-auto text-center">
+                    <span className="font-display text-sm text-[#FF3366]">Company profitable by Month 3.</span>
                 </div>
             </div>
         </div>

@@ -20,368 +20,344 @@ function CB({ label, formula, result }: { label: string; formula: string; result
     );
 }
 
-export function SectionCapitalDeploy() {
-    const allocs = [
-        { item: 'Hub 1 CAPEX', amt: '₹10,60,000', pct: '21.2%', when: 'Month 1', note: 'Machine + van + store + marketing + tech + supplies' },
-        { item: 'Hub 2 CAPEX', amt: '₹8,90,000', pct: '17.8%', when: 'Month 5-6 (accelerated) or Month 13 (conservative)', note: 'Used van saves ₹1L, reduced marketing saves ₹50K' },
-        { item: 'Hub 3 CAPEX', amt: '₹8,90,000', pct: '17.8%', when: 'Month 9-10 (accelerated) or Month 19 (conservative)', note: 'Same savings structure as Hub 2' },
-        { item: 'Operating Losses (M1-5)', amt: '₹2,42,401', pct: '4.8%', when: 'Month 1-5', note: 'Company-level losses before profitability at M6' },
-        { item: 'Buffer + Contingency', amt: '₹10,00,000', pct: '20.0%', when: 'Reserved', note: 'Emergency reserve. Never touched unless crisis.' },
-        { item: 'Speed Reserve / Unallocated', amt: '₹9,17,599', pct: '18.4%', when: 'Conditional', note: 'Hub 2 acceleration if Hub 1 proves early profitability' },
+/* ── SECTION 10: CASH FLOW ── */
+export function SectionCashFlow() {
+    const deploy = [
+        { item: 'Hub setup (Day 1)', amt: '₹7,70,000' },
+        { item: 'Operating losses M1-2', amt: '₹1,00,000' },
+        { item: 'Contingency buffer', amt: '₹3,00,000' },
+        { item: 'Working capital', amt: '₹1,00,000' },
     ];
     return (
-        <div data-section="13" className="section-block">
+        <div data-section="10" className="section-block">
             <div className="section-reveal">
-                <SH num={13} tag="Capital Deployment" tagColor="pink" title="₹50L Allocation." highlight="Every Rupee Mapped." />
-                <div className="table-scroll-wrapper max-w-5xl mx-auto mb-4">
-                    <table className="financial-table"><thead><tr><th>Allocation</th><th>Amount</th><th>%</th><th>When</th><th>Notes</th></tr></thead>
+                <SH num={10} tag="Cash Flow" tagColor="coral" title="Where Your ₹15 Lakhs Goes." highlight="Every Rupee Mapped." />
+                <div className="table-scroll-wrapper max-w-3xl mx-auto mb-4">
+                    <table className="financial-table"><thead><tr><th>Item</th><th>Amount</th></tr></thead>
                         <tbody>
-                            {allocs.map((a, i) => (<tr key={i}><td className="font-bold">{a.item}</td><td className="font-bold">{a.amt}</td><td>{a.pct}</td><td>{a.when}</td><td className="text-[#8A8A8A]">{a.note}</td></tr>))}
-                            <tr className="row-highlight"><td className="font-bold">TOTAL</td><td className="font-bold text-[#FF3366]">₹50,00,000</td><td className="font-bold">100%</td><td></td><td></td></tr>
+                            {deploy.map((d, i) => (<tr key={i}><td>{d.item}</td><td className="font-bold">{d.amt}</td></tr>))}
+                            <tr className="row-highlight"><td className="font-bold">Total deployed</td><td className="font-bold">₹12,70,000</td></tr>
+                            <tr><td className="font-bold">Unallocated reserve</td><td className="font-bold text-[#FF3366]">₹2,30,000</td></tr>
                         </tbody>
                     </table>
                 </div>
-                <div className="max-w-2xl mx-auto space-y-2 mb-4">
-                    <CB label="WHY ₹50L NOT ₹45L" formula="Extra ₹5L = Speed Insurance" result="If Hub 1 profitable M3, open Hub 2 at M5-6 instead of waiting until M13. Speed of expansion IS the strategy." />
-                    <CB label="CONSERVATIVE PLAN" formula="Hub 2 at Month 13, Hub 3 at Month 19" result="Safe, proven model. Each hub fully mature before next opens." />
-                    <CB label="ACCELERATED PLAN" formula="Hub 2 at Month 5-6, Hub 3 at Month 9-10" result="3 hubs operational by Month 10-12. Requires Hub 1 to break even on schedule." />
+                <div className="max-w-2xl mx-auto space-y-2">
+                    <CB label="FROM MONTH 3 ONWARDS" formula="The business funds itself." result="Profitable company — no further capital required for single-hub operation." />
+                    <CB label="MONTH 12 BANK BALANCE" formula="₹15L invested - ₹12.7L deployed + cumulative profits M3-12" result="~₹18-20L. More than you started with." />
                 </div>
             </div>
         </div>
     );
 }
 
-export function SectionMultiHub() {
-    const hubs = [
-        { hub: 'Hub 1', loc: 'Avadi', opens: 'Month 1', capex: '₹10.6L', be: 'M3 (209/day)', why: 'Middle-class, military families, high density. Known market.' },
-        { hub: 'Hub 2', loc: 'Ambattur', opens: 'Month 5-6', capex: '₹8.9L', be: 'M7-8 (209/day)', why: 'IT corridor, working professionals. Different demographic validates model.' },
-        { hub: 'Hub 3', loc: 'Anna Nagar', opens: 'Month 9-10', capex: '₹8.9L', be: 'M11-12 (180/day)', why: 'Premium area, ₹15+ blended rate. Lower breakeven due to higher pricing.' },
+/* ── SECTION 11: INVESTOR CAPITAL SECURITY ── */
+export function SectionCapitalSecurity() {
+    const timeline = [
+        { when: 'Day 1 (before setup)', cash: '₹15.00L', assets: '₹0', total: '₹15.00L' },
+        { when: 'Month 1 (post setup)', cash: '₹6.30L', assets: 'Machine ₹4.6L + fixtures ₹1.5L', total: '₹12.40L' },
+        { when: 'Month 3 (breakeven)', cash: '₹5.30L', assets: 'Same assets', total: '₹11.40L' },
+        { when: 'Month 6 (growing)', cash: '₹8.60L', assets: 'Same (depreciating)', total: '₹14.20L' },
+        { when: 'Month 9', cash: '₹14.50L', assets: 'Assets ₹5.5L resale', total: '₹20.00L' },
+        { when: 'Month 12', cash: '₹18-20L', assets: 'Assets ₹5L resale', total: '₹23-25L' },
     ];
-    const scaling = [
-        { hubs: '1 hub', be: '393 pcs/day', calc: '(₹64,000 + ₹56,500) / ₹11.80 / 26', why: 'Full ₹56,500 overhead on 1 hub' },
-        { hubs: '2 hubs', be: '302 per hub', calc: '(₹64,000 + ₹28,250) / ₹11.80 / 26', why: 'Overhead split across 2' },
-        { hubs: '3 hubs', be: '268 per hub', calc: '(₹64,000 + ₹18,833) / ₹11.80 / 26', why: 'Overhead diluted further' },
-        { hubs: '5 hubs', be: '237 per hub', calc: '(₹64,000 + ₹11,300) / ₹11.80 / 26', why: 'Getting easier' },
-        { hubs: '10 hubs', be: '215 per hub', calc: '(₹64,000 + ₹5,650) / ₹11.80 / 26', why: 'Nearly at hub-only breakeven' },
-        { hubs: '50+ hubs', be: '~210 per hub', calc: '(₹64,000 + ₹1,130) / ₹11.80 / 26', why: 'Overhead per hub approaches zero' },
+    const liquidation = [
+        { asset: 'Machine (industrial press, 5-foot)', value: '₹2.50-3.00L' },
+        { asset: 'Hub fixtures, electrical, racks', value: '₹40-60K' },
+        { asset: 'Tech devices', value: '₹10-15K' },
+        { asset: 'Cash remaining in bank (worst case)', value: '₹5-7L' },
     ];
+    return (
+        <div data-section="11" className="section-block">
+            <div className="section-reveal">
+                <SH num={11} tag="Capital Security" tagColor="pink" title="Your Money Is Never Gone." highlight="Three Exit Options." />
+                <h3 className="font-display text-sm text-center text-[#1A1A1A] mb-3">Where Is the Money at Any Given Point?</h3>
+                <div className="table-scroll-wrapper max-w-4xl mx-auto mb-4">
+                    <table className="financial-table"><thead><tr><th>Timeline</th><th>Cash in Bank</th><th>Physical Assets</th><th>Total Recoverable</th></tr></thead>
+                        <tbody>{timeline.map((t, i) => (<tr key={i}><td className="font-bold">{t.when}</td><td>{t.cash}</td><td className="text-[#8A8A8A]">{t.assets}</td><td className="font-bold">{t.total}</td></tr>))}</tbody>
+                    </table>
+                </div>
+                <div className="neo-card-flat p-3 max-w-3xl mx-auto mb-4">
+                    <span className="font-mono text-[9px] text-[#1A1A1A] block">Your money moves from cash to assets, then assets generate profit that rebuilds cash. By Month 9, cash in bank already exceeds the original ₹15L.</span>
+                </div>
+
+                <h3 className="font-display text-sm text-center text-[#1A1A1A] mb-3">If You Need Your Money Back at Month 12</h3>
+                <div className="space-y-3 max-w-3xl mx-auto mb-4">
+                    <div className="neo-card p-3">
+                        <span className="font-display text-xs text-[#1A1A1A] block mb-1">Option 1 — Buyback from Profits</span>
+                        <span className="font-mono text-[9px] text-[#4A4A4A]">Company generates ₹2.5L/month profit by Month 12. Cumulative cash: ₹18-20L. Company buys back your 5% at original ₹15L from operating cash. You get money back. Company still has ₹3-5L cash plus a running profitable hub. Both sides whole.</span>
+                    </div>
+                    <div className="neo-card p-3">
+                        <span className="font-display text-xs text-[#1A1A1A] block mb-1">Option 2 — Secondary Sale at Seed Round</span>
+                        <span className="font-mono text-[9px] text-[#4A4A4A]">By Month 12-18, we raise Seed at ₹15-25 Cr valuation. Your 5% is worth ₹75L-1.25 Cr. Sell part or all of your stake to incoming Seed investor. Standard practice. 5-8x return.</span>
+                    </div>
+                    <div className="neo-card p-3">
+                        <span className="font-display text-xs text-[#1A1A1A] block mb-1">Option 3 — Liquidation Value (Absolute Worst Case)</span>
+                        <span className="font-mono text-[9px] text-[#4A4A4A]">Business fails, you want out completely. Shut down, sell everything:</span>
+                        <div className="table-scroll-wrapper mt-2">
+                            <table className="financial-table"><thead><tr><th>Asset</th><th>Resale Value</th></tr></thead>
+                                <tbody>
+                                    {liquidation.map((l, i) => (<tr key={i}><td>{l.asset}</td><td className="font-bold">{l.value}</td></tr>))}
+                                    <tr className="row-highlight"><td className="font-bold">Total recoverable</td><td className="font-bold text-[#FF3366]">₹8-10.5L</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div className="neo-card-flat bg-[#FFF3F3] p-4 max-w-3xl mx-auto mb-4 border-2 border-[#FFB4B4]">
+                    <span className="font-display text-xs text-[#1A1A1A] block mb-2">Maximum Downside: ₹5-7L. Not ₹15L.</span>
+                    <span className="font-mono text-[9px] text-[#4A4A4A] block">Even in the worst possible scenario where everything fails, you recover ₹8-10L of your ₹15L.</span>
+                </div>
+                <div className="neo-card p-4 max-w-3xl mx-auto mb-4">
+                    <span className="font-display text-xs text-[#1A1A1A] block mb-2">The Machine Is Your Insurance</span>
+                    <span className="font-mono text-[9px] text-[#4A4A4A] block">A 5-foot industrial steam press machine is a physical asset with real resale demand. Laundry shops, dry cleaners, tailors, other startups need these machines. ₹4.6L new, resale at ₹2.5-3L even after a year. It does not become worthless. It does not disappear. It is steel, it works, someone will buy it.</span>
+                </div>
+                <div className="neo-card p-4 max-w-3xl mx-auto mb-3">
+                    <span className="font-display text-xs text-[#1A1A1A] block mb-2">Why This Is Safer Than Most Pre-Seed Investments</span>
+                    <span className="font-mono text-[9px] text-[#4A4A4A] block">Most pre-seed startups burn investor money on salaries, ads, and software with zero recoverable value. If they fail, the money is gone. Our cost structure is different: ₹7.7L physical assets (60-70% recoverable), ₹1L operating losses (consumed but small), ₹3L contingency (never touched in base case), ₹1L working capital (recoverable). At no point is the full ₹15L burned. The majority is either sitting in the bank as cash, or sitting in the hub as a resalable machine.</span>
+                </div>
+                <div className="neo-card-flat bg-[#F5F0E8] p-3 max-w-3xl mx-auto">
+                    <span className="font-mono text-[8px] tracking-wider text-[#8A8A8A] block">COMMITMENT</span>
+                    <span className="font-mono text-[9px] text-[#1A1A1A] block mt-1">We are happy to structure a formal buyback clause — if at the end of 12 months you wish to exit, the company will buy back your equity at the original ₹15L investment amount from available cash reserves. This can be written into the investment agreement. Your downside is contractually capped.</span>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+/* ── SECTION 12: EBITDA & NET MARGIN ── */
+export function SectionEBITDA() {
+    const metrics = [
+        { metric: 'Revenue', monthly: '₹4,55,000', annually: '₹54,60,000' },
+        { metric: 'Total operating cost', monthly: '₹2,05,000', annually: '₹24,60,000' },
+        { metric: 'Net Profit', monthly: '₹2,50,000', annually: '₹30,00,000' },
+        { metric: 'Depreciation (machine over 10 yrs)', monthly: '₹3,833', annually: '₹46,000' },
+        { metric: 'EBITDA', monthly: '₹2,54,000', annually: '₹30,46,000' },
+    ];
+    return (
+        <div data-section="12" className="section-block">
+            <div className="section-reveal">
+                <SH num={12} tag="EBITDA & Net Margin" tagColor="coral" title="55% Net Margin." highlight="56% EBITDA Margin." />
+                <div className="table-scroll-wrapper max-w-4xl mx-auto mb-4">
+                    <table className="financial-table"><thead><tr><th>Metric</th><th>Monthly</th><th>Annually</th></tr></thead>
+                        <tbody>{metrics.map((m, i) => (
+                            <tr key={i} className={m.metric === 'Net Profit' || m.metric === 'EBITDA' ? 'row-highlight' : ''}>
+                                <td className="font-bold">{m.metric}</td><td className="font-bold">{m.monthly}</td><td>{m.annually}</td>
+                            </tr>
+                        ))}</tbody>
+                    </table>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto mb-4">
+                    <div className="neo-card-solid-pink p-4 text-center shadow-[4px_4px_0px_#1A1A1A]">
+                        <span className="stat-number text-2xl text-white">55%</span>
+                        <span className="font-mono text-[8px] text-white/70 block mt-1">NET MARGIN</span>
+                    </div>
+                    <div className="neo-card p-4 text-center shadow-[4px_4px_0px_#1A1A1A]">
+                        <span className="stat-number text-2xl text-[#1A1A1A]">56%</span>
+                        <span className="font-mono text-[8px] text-[#8A8A8A] block mt-1">EBITDA MARGIN</span>
+                    </div>
+                </div>
+                <div className="neo-card-flat p-3 max-w-3xl mx-auto">
+                    <span className="font-mono text-[9px] text-[#4A4A4A]">Net profit is what is left after paying everyone and everything. EBITDA adds back depreciation — the machine loses value on paper over 10 years but no cash leaves your bank for it monthly. Investors look at EBITDA because it shows actual cash the business generates.</span>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+/* ── SECTION 13: VALUATION JUSTIFICATION ── */
+export function SectionValuation() {
+    return (
+        <div data-section="13" className="section-block">
+            <div className="section-reveal">
+                <SH num={13} tag="Valuation" tagColor="pink" title="Why ₹3 Crore." highlight="Five Justifications." />
+                <div className="space-y-3 max-w-3xl mx-auto mb-4">
+                    <div className="neo-card p-3">
+                        <span className="font-display text-xs text-[#1A1A1A] block mb-1">1. Revenue Multiple</span>
+                        <span className="font-mono text-[9px] text-[#4A4A4A]">Year 1 projected revenue ₹54.6L. Early-stage on-demand service startups in India valued at 5-8x revenue at pre-seed. 5.5x x ₹54.6L = ₹3 Cr.</span>
+                    </div>
+                    <div className="neo-card p-3">
+                        <span className="font-display text-xs text-[#1A1A1A] block mb-1">2. Earnings Multiple</span>
+                        <span className="font-mono text-[9px] text-[#4A4A4A]">Month 12 annualized profit ₹30L. At 10x earnings (conservative for scalable model): ₹3 Cr.</span>
+                    </div>
+                    <div className="neo-card p-3">
+                        <span className="font-display text-xs text-[#1A1A1A] block mb-1">3. Replication Value</span>
+                        <span className="font-mono text-[9px] text-[#4A4A4A]">One hub generates ₹30L annual profit from ₹7.7L CAPEX. That is a proven, repeatable unit. Each additional hub costs ₹6.5L and generates similar returns. The playbook — not just Hub 1 — is what is valued at ₹3 Cr.</span>
+                    </div>
+                    <div className="neo-card p-3">
+                        <span className="font-display text-xs text-[#1A1A1A] block mb-1">4. Technology Value</span>
+                        <span className="font-mono text-[9px] text-[#4A4A4A]">Three proprietary applications (customer, rider, hub management) with real-time dispatch, GPS tracking, and auto-scaling infrastructure. Built in-house at near-zero cost. Replacing through an external agency: ₹15-25L. This IP has standalone value.</span>
+                    </div>
+                    <div className="neo-card p-3">
+                        <span className="font-display text-xs text-[#1A1A1A] block mb-1">5. Comparable Deals</span>
+                        <span className="font-mono text-[9px] text-[#4A4A4A]">Pre-seed on-demand service startups in India routinely raise at ₹2-5 Cr post-money with less traction and higher burn.</span>
+                    </div>
+                </div>
+                <div className="max-w-2xl mx-auto space-y-2">
+                    <CB label="INVESTOR RETURN PATH — SEED (M12-18)" formula="Your 5% worth ₹75L-1.25 Cr at ₹15-25 Cr Seed valuation" result="5-8x return." />
+                    <CB label="INVESTOR RETURN PATH — SERIES A (M24-30)" formula="Your 5% worth ₹4-6 Cr at ₹80-120 Cr Series A valuation" result="27-40x return." />
+                </div>
+            </div>
+        </div>
+    );
+}
+
+/* ── SECTION 14: CUSTOMER ECONOMICS ── */
+export function SectionCustomerEcon() {
     return (
         <div data-section="14" className="section-block">
             <div className="section-reveal">
-                <SH num={14} tag="Multi-Hub Scaling" tagColor="coral" title="24-Month View." highlight="3 Hubs by Year 1." />
-                <h3 className="font-display text-sm text-center text-[#1A1A1A] mb-3">Hub Deployment Schedule</h3>
-                <div className="table-scroll-wrapper max-w-5xl mx-auto mb-4">
-                    <table className="financial-table"><thead><tr><th>Hub</th><th>Location</th><th>Opens</th><th>CAPEX</th><th>Breakeven</th><th>Why This Location</th></tr></thead>
-                        <tbody>{hubs.map((h, i) => (<tr key={i}><td className="font-bold">{h.hub}</td><td>{h.loc}</td><td>{h.opens}</td><td>{h.capex}</td><td>{h.be}</td><td className="text-[#8A8A8A]">{h.why}</td></tr>))}</tbody>
-                    </table>
-                </div>
-                <h3 className="font-display text-sm text-center text-[#1A1A1A] mb-3">Month 13-24 Projections (All 3 Hubs Running)</h3>
+                <SH num={14} tag="Customer Economics" tagColor="coral" title="LTV ₹14,000." highlight="CAC ₹300-400. LTV:CAC 35-47x." />
                 <div className="max-w-2xl mx-auto space-y-2 mb-4">
-                    <CB label="MONTH 12 COMBINED PROFIT (ACCELERATED)" formula="Hub 1: ₹1.10L + Hub 2: ~₹60-70K + Hub 3: ~₹30-50K - Overhead: ₹56,500" result="= ₹1.5-2.0L/month combined" />
-                    <CB label="MONTH 18 COMBINED PROFIT" formula="All 3 hubs mature at ~₹1.10L each - Overhead ₹56,500" result="= ₹2.73L/month (₹3.30L hub profit - ₹56,500 overhead)" />
-                    <CB label="MONTH 24 COMBINED PROFIT" formula="All 3 at steady state 570 pcs/day" result="= ₹2.67L/month" />
-                </div>
-                <h3 className="font-display text-sm text-center text-[#1A1A1A] mb-3">Scaling Economics — Company Breakeven by Hub Count</h3>
-                <div className="table-scroll-wrapper max-w-4xl mx-auto">
-                    <table className="financial-table"><thead><tr><th>Hub Count</th><th>Company BE per Hub</th><th>Calculation</th><th>Why</th></tr></thead>
-                        <tbody>{scaling.map((s, i) => (<tr key={i}><td className="font-bold">{s.hubs}</td><td className="font-bold">{s.be}</td><td className="font-mono text-[8px] text-[#8A8A8A]">{s.calc}</td><td className="text-[#8A8A8A]">{s.why}</td></tr>))}</tbody>
-                    </table>
+                    <CB label="MONTHLY REVENUE PER HOUSEHOLD" formula="Average household: 6-8 pieces per week at ₹25 blended" result="= ~₹700/month" />
+                    <CB label="AVERAGE RETENTION" formula="Based on ironing being a recurring household need" result="18-24 months" />
+                    <CB label="LTV (LIFETIME VALUE)" formula="₹700/month x 20 months (midpoint)" result="= ₹14,000" />
+                    <CB label="CAC (CUSTOMER ACQUISITION COST)" formula="Door-to-door + society demos + referrals. Not digital ads." result="₹300-400 per customer" />
+                    <CB label="LTV:CAC RATIO" formula="₹14,000 / ₹400 (conservative)" result="= 35x. At ₹300 CAC: 47x. Benchmark: 3x is healthy, 5x is great." />
+                    <CB label="PAYBACK PERIOD" formula="₹400 CAC / ₹700 monthly revenue x 79% CM" result="Under 1 month. Most SaaS companies take 12-18 months." />
                 </div>
             </div>
         </div>
     );
 }
 
-export function SectionSensitivity() {
-    const params = [
-        { param: 'Month 1 Volume', worst: '100 pcs/day', base: '150 pcs/day', best: '200 pcs/day' },
-        { param: 'Month 6 Volume', worst: '280 pcs/day', base: '420 pcs/day', best: '480 pcs/day' },
-        { param: 'Month 12 Volume', worst: '400 pcs/day', base: '570 pcs/day', best: '640 pcs/day' },
-        { param: 'Blended Rate (Mature)', worst: '₹12.50', base: '₹13.50', best: '₹14.50' },
-        { param: 'Hub Breakeven Month', worst: 'M5-6', base: 'M3', best: 'M2' },
-        { param: 'Company Breakeven Month', worst: 'M9-10', base: 'M5-6', best: 'M4' },
-        { param: 'Year 1 Bank Balance', worst: '~₹33L', base: '~₹38L', best: '~₹42L' },
+/* ── SECTION 15: COMPETITION ── */
+export function SectionCompetition() {
+    const comp = [
+        { player: 'Dhobi', price: '₹10', quality: 'Coal iron, burns', speed: '1-2 days', delivery: 'Customer carries', tech: 'None' },
+        { player: 'UClean/Tumbledry', price: '₹40-60', quality: 'Machine, good', speed: '2-3 days', delivery: 'Store walk-in', tech: 'Basic POS' },
+        { player: '2nd Hanger', price: '₹15-30', quality: 'Machine, excellent', speed: 'Under 1 hour to same day', delivery: 'Doorstep via app', tech: '3 real-time applications' },
     ];
     return (
         <div data-section="15" className="section-block">
             <div className="section-reveal">
-                <SH num={15} tag="Sensitivity Analysis" tagColor="pink" title="Three Scenarios." highlight="Stress-Tested." />
-                <div className="table-scroll-wrapper max-w-4xl mx-auto mb-4">
-                    <table className="financial-table"><thead><tr><th>Parameter</th><th className="row-negative">Worst</th><th className="row-highlight">Base</th><th className="row-positive">Best</th></tr></thead>
-                        <tbody>{params.map((p, i) => (<tr key={i}><td className="font-bold">{p.param}</td><td>{p.worst}</td><td className="font-bold">{p.base}</td><td>{p.best}</td></tr>))}</tbody>
+                <SH num={15} tag="Competition" tagColor="pink" title="Competitive Landscape." highlight="The Gap Nobody Serves." />
+                <div className="table-scroll-wrapper max-w-5xl mx-auto mb-4">
+                    <table className="financial-table"><thead><tr><th></th><th>Price</th><th>Quality</th><th>Speed</th><th>Delivery</th><th>Tech</th></tr></thead>
+                        <tbody>{comp.map((c, i) => (
+                            <tr key={i} className={c.player === '2nd Hanger' ? 'row-highlight' : ''}>
+                                <td className="font-bold">{c.player}</td><td>{c.price}</td><td>{c.quality}</td><td>{c.speed}</td><td>{c.delivery}</td><td>{c.tech}</td>
+                            </tr>
+                        ))}</tbody>
                     </table>
                 </div>
-                <h3 className="font-display text-sm text-center text-[#1A1A1A] mb-3">Ultimate Stress Test</h3>
-                <div className="neo-card-flat bg-[#FFF3F3] p-4 max-w-3xl mx-auto mb-4 border-2 border-[#FFB4B4]">
-                    <span className="font-display text-xs text-[#1A1A1A] block mb-2">Scenario: 300 pcs/day max volume, ₹12 blended rate, +10% cost increase on everything</span>
-                    <div className="space-y-2">
-                        <CB label="HUB PROFITABILITY" formula="CM = ₹12 - ₹1.49 (₹1.35 x 1.10) = ₹10.51. Hub fixed = ₹70,400 (₹64K x 1.10)" result="Hub contribution: ₹10.51 x 300 x 26 = ₹81,978. Minus ₹70,400 = +₹11,578. Still profitable." />
-                        <CB label="COMPANY RESULT" formula="₹81,978 hub contribution - ₹70,400 hub fixed - ₹62,150 overhead (₹56,500 x 1.10)" result="= -₹50,572/month loss. But bank stays at ₹35L+. Runway 40+ months." />
-                    </div>
-                    <span className="font-mono text-[9px] text-[#4A4A4A] block mt-3">Outcome: Slow but alive. 40+ months to course-correct. The business does not die.</span>
-                </div>
-                <h3 className="font-display text-sm text-center text-[#1A1A1A] mb-3">Honest Downsides</h3>
-                <div className="space-y-3 max-w-3xl mx-auto">
-                    <div className="neo-card p-3"><span className="font-display text-xs text-[#1A1A1A] block mb-1">1. Garment damage</span><span className="font-mono text-[9px] text-[#4A4A4A]">Will happen. 0.1% rate = ~13 pcs/month at 500/day. ₹5,000/month reserve baked into OPEX. Policy: we pay immediately, no arguments, no delays.</span></div>
-                    <div className="neo-card p-3"><span className="font-display text-xs text-[#1A1A1A] block mb-1">2. Customer acquisition speed</span><span className="font-mono text-[9px] text-[#4A4A4A]">Biggest uncertainty. If 80 pcs/day M1 instead of 150, hub profitability shifts M3 to M6. ₹10L buffer covers the extended timeline. Business survives.</span></div>
-                    <div className="neo-card p-3"><span className="font-display text-xs text-[#1A1A1A] block mb-1">3. Operator attrition</span><span className="font-mono text-[9px] text-[#4A4A4A]">Pay ₹12K in ₹8-10K local market, but people still leave. 1 week reduced capacity during replacement. Murahari + 2nd operator cover gap.</span></div>
-                </div>
-                <div className="neo-card-flat p-3 max-w-xl mx-auto mt-4 text-center">
-                    <span className="font-mono text-[9px] text-[#4A4A4A]">None of these kill the business. They slow it. 89.7% contribution margin provides an enormous cushion against every downside.</span>
+                <div className="neo-card-flat p-3 max-w-3xl mx-auto">
+                    <span className="font-mono text-[9px] text-[#4A4A4A]">The dhobi cannot match our speed or quality. Organised players cannot match our price without cannibalising their ₹40-60 revenue. We occupy the gap nobody serves.</span>
                 </div>
             </div>
         </div>
     );
 }
 
-export function SectionCapitalProtection() {
-    const assets = [
-        { asset: 'Cash in bank (Year 1 end, base case)', value: '₹38-39L', note: 'From cash flow model — 76-78% preserved' },
-        { asset: 'Steam press machine (resale, 1 year old)', value: '₹2.5-3.0L', note: 'Industrial machine holds value. Active resale market.' },
-        { asset: 'Tata Ace van (resale)', value: '₹2.0-2.5L', note: 'Commercial vehicles depreciate slowly. High demand in Chennai.' },
-        { asset: 'Store fixtures & equipment', value: '₹50K-75K', note: 'Racks, tables, billing counter, signage. Partial recovery.' },
-    ];
+/* ── SECTION 16: SCALING ROADMAP ── */
+export function SectionScaling() {
     return (
         <div data-section="16" className="section-block">
             <div className="section-reveal">
-                <SH num={16} tag="Capital Protection" tagColor="coral" title="Worst Case Shutdown." highlight="86-90% Recoverable." />
-                <div className="table-scroll-wrapper max-w-4xl mx-auto mb-4">
-                    <table className="financial-table"><thead><tr><th>Asset</th><th>Recovery Value</th><th>Notes</th></tr></thead>
-                        <tbody>
-                            {assets.map((a, i) => (<tr key={i}><td className="font-bold">{a.asset}</td><td className="font-bold">{a.value}</td><td className="text-[#8A8A8A]">{a.note}</td></tr>))}
-                            <tr className="row-highlight"><td className="font-bold">TOTAL RECOVERABLE</td><td className="font-bold text-[#FF3366]">₹43-45L</td><td></td></tr>
-                        </tbody>
-                    </table>
+                <SH num={16} tag="Scaling" tagColor="coral" title="₹15L Proves One Hub." highlight="That Proof Unlocks Everything." />
+                <div className="max-w-2xl mx-auto space-y-2 mb-4">
+                    <CB label="HUB 2 ONWARDS" formula="₹6.5L each (no launch marketing needed, no premium machine setup)" result="Company overhead ₹68,500 stays flat across all hubs." />
+                    <CB label="POST PROOF" formula="Seed (₹3-5 Cr) for 10-15 hubs" result="Series A for franchise model. Series B for pan-India." />
                 </div>
-                <div className="max-w-2xl mx-auto space-y-2">
-                    <CB label="BASE CASE RECOVERY" formula="₹38-39L bank + ₹5-6L physical assets" result="= ₹43-45L recovered = 86-90% of ₹50L invested" />
-                    <CB label="WORST CASE (SLOW RAMP) RECOVERY" formula="₹33L bank + ₹5-6L assets" result="= ₹38-39L = 76-78% recovery" />
-                    <CB label="BEST CASE (FAST RAMP) RECOVERY" formula="₹42L bank + ₹5-6L assets" result="= ₹47-48L = 94-96% recovery" />
-                    <CB label="MAX CAPITAL AT RISK" formula="₹50L - ₹38L (worst case recovery)" result="= ₹12L maximum downside. ₹8-10L if excluding resale value of assets." />
+                <div className="neo-card-flat bg-[#F5F0E8] p-4 max-w-3xl mx-auto">
+                    <span className="font-display text-sm text-[#1A1A1A] block text-center">We are not asking you to fund the vision.</span>
+                    <span className="font-display text-sm text-[#FF3366] block text-center mt-1">We are asking you to fund the proof.</span>
                 </div>
             </div>
         </div>
     );
 }
 
-export function SectionCustomerEcon() {
-    const customers = [
-        { type: 'Regular Family (4 members)', pcs: '50', rev: '₹658', retention: '24 months', ltv: '₹15,792', calc: '₹658 x 24' },
-        { type: 'Joint Family (6-8)', pcs: '90', rev: '₹1,215', retention: '30 months', ltv: '₹36,450', calc: '₹1,215 x 30' },
-        { type: 'Military Household', pcs: '110', rev: '₹1,430', retention: '36 months', ltv: '₹51,480', calc: '₹1,430 x 36' },
-        { type: 'Couple / Young Family', pcs: '30', rev: '₹405', retention: '18 months', ltv: '₹7,290', calc: '₹405 x 18' },
-        { type: 'PG / Hostel (B2B)', pcs: '600', rev: '₹4,800', retention: '24 months', ltv: '₹1,15,200', calc: '₹4,800 x 24' },
-    ];
+/* ── SECTION 17: TEAM ── */
+export function SectionTeam() {
     return (
         <div data-section="17" className="section-block">
             <div className="section-reveal">
-                <SH num={17} tag="Customer Economics" tagColor="pink" title="LTV ₹15,792." highlight="CAC ₹400. LTV:CAC 39.5x." />
-                <div className="table-scroll-wrapper max-w-5xl mx-auto mb-4">
-                    <table className="financial-table"><thead><tr><th>Customer Type</th><th>Pcs/Month</th><th>Monthly Revenue</th><th>Retention</th><th>LTV Calculation</th><th>LTV</th></tr></thead>
-                        <tbody>
-                            {customers.map((c, i) => (<tr key={i}><td className="font-bold">{c.type}</td><td>{c.pcs}</td><td>{c.rev}</td><td>{c.retention}</td><td className="font-mono text-[8px] text-[#8A8A8A]">{c.calc}</td><td className="font-bold">{c.ltv}</td></tr>))}
-                            <tr className="row-highlight"><td className="font-bold">Weighted Average</td><td>50</td><td className="font-bold">₹658</td><td>24 months</td><td></td><td className="font-bold text-[#FF3366]">₹15,792</td></tr>
-                        </tbody>
-                    </table>
+                <SH num={17} tag="Team" tagColor="pink" title="Three Founders." highlight="Zero Fat." />
+                <div className="space-y-3 max-w-3xl mx-auto mb-4">
+                    <div className="neo-card p-3">
+                        <span className="font-display text-xs text-[#1A1A1A] block mb-1">Rohit — CEO/CTO (50% equity)</span>
+                        <span className="font-mono text-[9px] text-[#4A4A4A]">Strategy, tech, finance. Builds all three apps through Hitroo (own dev studio). Salary: ₹20,000.</span>
+                    </div>
+                    <div className="neo-card p-3">
+                        <span className="font-display text-xs text-[#1A1A1A] block mb-1">Murahari — Operations (25% equity)</span>
+                        <span className="font-mono text-[9px] text-[#4A4A4A]">At hub daily. Quality, rider coordination. At machine factory today. Salary: ₹15,000.</span>
+                    </div>
+                    <div className="neo-card p-3">
+                        <span className="font-display text-xs text-[#1A1A1A] block mb-1">Vibhav — Growth (25% equity)</span>
+                        <span className="font-mono text-[9px] text-[#4A4A4A]">Door-to-door, society demos, rider recruitment. Salary: ₹15,000.</span>
+                    </div>
                 </div>
-                <div className="max-w-2xl mx-auto space-y-2">
-                    <CB label="LTV FORMULA" formula="Monthly Revenue x Average Retention Period = ₹658 x 24" result="= ₹15,792 per customer" />
-                    <CB label="CAC CALCULATION" formula="(Vibhav salary ₹15K + marketing materials ₹3.5K) / ~46 new customers per month" result="= ₹402 per customer. Door-to-door acquisition, not digital ads." />
-                    <CB label="LTV:CAC RATIO" formula="₹15,792 / ₹400" result="= 39.5x (benchmark: 3x is healthy, 5x is great, 39.5x is exceptional)" />
-                    <CB label="CAC PAYBACK PERIOD" formula="CAC / Monthly Contribution per Customer = ₹400 / (₹658 x 89.7%)" result="= ₹400 / ₹590 = 0.68 months = approximately 20 days" />
-                    <CB label="MONTHLY REVENUE PER FAMILY" formula="50 pieces x ₹13.15 blended rate" result="= ₹657.50 (rounded to ₹658)" />
-                    <CB label="CHURN ASSUMPTION" formula="~4% monthly churn = ~96% monthly retention" result="Average customer stays 1/0.04 = 25 months. Model uses 24 months conservatively." />
-                </div>
+                <CB label="TOTAL FOUNDER SALARIES" formula="₹20K + ₹15K + ₹15K" result="= ₹50,000/month. Part of the ₹68,500 company overhead." />
             </div>
         </div>
     );
 }
 
-export function SectionInvestorReturns() {
-    const milestones = [
-        { stage: 'Pre-Seed (now)', time: 'Month 0', val: '₹4.17 Cr', investor: '₹50L', mult: '1.0x', calc: '₹50L / 12% = ₹4.17 Cr' },
-        { stage: 'Seed', time: 'M12-18', val: '₹15-25 Cr', investor: '₹1.5-2.5 Cr*', mult: '3-5x', calc: 'Revenue ₹70L x 20-30x multiple' },
-        { stage: 'Series A', time: 'M24-30', val: '₹80-120 Cr', investor: '₹7-10 Cr*', mult: '14-20x', calc: '30+ hubs, proven multi-city model' },
-        { stage: 'Series B', time: 'M36-42', val: '₹400-600 Cr', investor: '₹30-45 Cr*', mult: '60-90x', calc: '500+ hubs, national scale' },
-        { stage: 'Series C', time: 'M48-54', val: '₹2,000-3,000 Cr', investor: '₹150-200 Cr*', mult: '300-400x', calc: 'Zepto-like trajectory, category leader' },
-    ];
+/* ── SECTION 18: RISK ── */
+export function SectionRisk() {
     return (
         <div data-section="18" className="section-block">
             <div className="section-reveal">
-                <SH num={18} tag="Investor Returns" tagColor="coral" title="Return Projections." highlight="3-5x at Seed. 60-90x at Series B." />
-                <div className="table-scroll-wrapper max-w-5xl mx-auto mb-4">
-                    <table className="financial-table"><thead><tr><th>Stage</th><th>Timeline</th><th>Valuation</th><th>Investor 12%</th><th>Multiple</th><th>Valuation Basis</th></tr></thead>
-                        <tbody>{milestones.map((m, i) => (<tr key={i}><td className="font-bold">{m.stage}</td><td>{m.time}</td><td>{m.val}</td><td className="font-bold">{m.investor}</td><td className="font-bold">{m.mult}</td><td className="text-[#8A8A8A] font-mono text-[8px]">{m.calc}</td></tr>))}</tbody>
-                    </table>
+                <SH num={18} tag="Risk — Honest" tagColor="coral" title="Every Downside." highlight="None Kill the Business." />
+                <div className="space-y-3 max-w-3xl mx-auto mb-4">
+                    <div className="neo-card p-3">
+                        <span className="font-display text-xs text-[#1A1A1A] block mb-1">Volume grows slower?</span>
+                        <span className="font-mono text-[9px] text-[#4A4A4A]">Breakeven moves from Month 3 to Month 5. ₹3L contingency covers it.</span>
+                    </div>
+                    <div className="neo-card p-3">
+                        <span className="font-display text-xs text-[#1A1A1A] block mb-1">Rider costs higher?</span>
+                        <span className="font-mono text-[9px] text-[#4A4A4A]">Even at ₹7-8/piece variable, contribution margin is 68-72%. Breakeven at 105/day. Still works.</span>
+                    </div>
+                    <div className="neo-card p-3">
+                        <span className="font-display text-xs text-[#1A1A1A] block mb-1">Express demand low?</span>
+                        <span className="font-mono text-[9px] text-[#4A4A4A]">Blended drops to ₹18-20. Breakeven at 110-120/day. Model survives without express.</span>
+                    </div>
+                    <div className="neo-card p-3">
+                        <span className="font-display text-xs text-[#1A1A1A] block mb-1">Everything fails?</span>
+                        <span className="font-mono text-[9px] text-[#4A4A4A]">₹8-10L recoverable from machine resale + remaining cash. Buyback clause protects you.</span>
+                    </div>
                 </div>
-                <div className="font-mono text-[8px] text-[#8A8A8A] text-center mb-4">*After dilution from subsequent rounds (assumes ~15% dilution per round)</div>
-                <div className="max-w-2xl mx-auto space-y-2">
-                    <CB label="CONSERVATIVE FLOOR" formula="Seed at ₹10 Cr valuation. Investor 12% diluted to 10.2% after 15% seed dilution." result="10.2% of ₹10 Cr = ₹1.02 Cr. ₹50L becomes ₹1 Cr = 2x in 12-18 months." />
-                    <CB label="RISK-REWARD FRAME" formula="₹50L in. Max capital at risk: ₹8-10L (CAPEX minus resale value)." result="Min recovery: 80%. Reward: ₹30-200 Cr depending on speed and scale." />
-                    <CB label="IRR AT SEED (18 MONTHS)" formula="₹50L to ₹2.5 Cr in 18 months" result="IRR approximately 150%+ (PE benchmark: 20-25% is considered excellent)" />
+                <div className="neo-card-flat bg-[#F5F0E8] p-3 max-w-xl mx-auto text-center">
+                    <span className="font-display text-sm text-[#1A1A1A]">This is a question of speed, not viability.</span>
                 </div>
             </div>
         </div>
     );
 }
 
-export function SectionDilution() {
-    const rounds = [
-        { round: 'Pre-Seed', newEq: '12%', rohit: '44.0%', murahari: '22.0%', vibhav: '22.0%', preSeed: '12.0%', seed: '-', serA: '-' },
-        { round: 'Seed (15%)', newEq: '15%', rohit: '37.4%', murahari: '18.7%', vibhav: '18.7%', preSeed: '10.2%', seed: '15%', serA: '-' },
-        { round: 'Series A (18%)', newEq: '18%', rohit: '30.7%', murahari: '15.3%', vibhav: '15.3%', preSeed: '8.4%', seed: '12.3%', serA: '18%' },
-        { round: 'Series B (15%)', newEq: '15%', rohit: '26.1%', murahari: '13.0%', vibhav: '13.0%', preSeed: '7.1%', seed: '10.5%', serA: '15.3%' },
-    ];
+/* ── SECTION 19: THE BOTTOM LINE ── */
+export function SectionBottomLine() {
     return (
         <div data-section="19" className="section-block">
             <div className="section-reveal">
-                <SH num={19} tag="Dilution Schedule" tagColor="pink" title="Cap Table Through Series B." highlight="Percentage Down. Value Up." />
-                <div className="table-scroll-wrapper max-w-5xl mx-auto mb-4">
-                    <table className="financial-table"><thead><tr><th>Round</th><th>New Equity</th><th>Rohit</th><th>Murahari</th><th>Vibhav</th><th>Pre-Seed</th><th>Seed</th><th>Series A</th></tr></thead>
-                        <tbody>{rounds.map((r, i) => (<tr key={i}><td className="font-bold">{r.round}</td><td>{r.newEq}</td><td>{r.rohit}</td><td>{r.murahari}</td><td>{r.vibhav}</td><td>{r.preSeed}</td><td>{r.seed}</td><td>{r.serA}</td></tr>))}</tbody>
-                    </table>
+                <SH num={19} tag="The Bottom Line" tagColor="pink" title="₹15 Lakhs. 5% Equity." highlight="₹3 Crore Valuation." />
+                <div className="neo-card p-4 max-w-3xl mx-auto mb-4">
+                    <span className="font-mono text-[9px] text-[#4A4A4A] block">One hub. One machine. Two operators. Freelancer riders. Three proprietary apps.</span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-3xl mx-auto mb-4">
+                    <div className="neo-card p-3 text-center">
+                        <span className="stat-number text-lg text-[#1A1A1A]">81 pcs/day</span>
+                        <span className="font-mono text-[8px] text-[#8A8A8A] block mt-1">HUB BREAKEVEN — 40 FAMILIES</span>
+                    </div>
+                    <div className="neo-card p-3 text-center">
+                        <span className="stat-number text-lg text-[#1A1A1A]">Month 3</span>
+                        <span className="font-mono text-[8px] text-[#8A8A8A] block mt-1">COMPANY PROFITABLE</span>
+                    </div>
+                    <div className="neo-card p-3 text-center">
+                        <span className="stat-number text-lg text-[#1A1A1A]">₹2.5L/mo</span>
+                        <span className="font-mono text-[8px] text-[#8A8A8A] block mt-1">MONTH 12 PROFIT — 55% NET MARGIN</span>
+                    </div>
+                    <div className="neo-card p-3 text-center">
+                        <span className="stat-number text-lg text-[#1A1A1A]">₹18-20L</span>
+                        <span className="font-mono text-[8px] text-[#8A8A8A] block mt-1">MONTH 12 BANK — MORE THAN INVESTED</span>
+                    </div>
+                </div>
+                <div className="neo-card-flat bg-[#F5F0E8] p-4 max-w-3xl mx-auto mb-4 text-center">
+                    <span className="font-display text-sm text-[#1A1A1A] block">Sub-1-hour machine-pressed doorstep delivery.</span>
+                    <span className="font-display text-sm text-[#FF3366] block mt-1">Nobody in India does this.</span>
                 </div>
                 <div className="max-w-2xl mx-auto space-y-2">
-                    <CB label="DILUTION FORMULA" formula="Each existing holder: Current % x (1 - New Round %)" result="Example: Rohit at seed = 44% x (1 - 15%) = 44% x 0.85 = 37.4%" />
-                    <CB label="ROHIT VALUE AT SERIES A" formula="30.7% of ₹83 Cr (mid-range Series A valuation)" result="= ₹25.5 Cr. Started at 50% of ₹0. Percentage went down. Value went up." />
-                    <CB label="INVESTOR VALUE AT SEED" formula="12% diluted to 10.2% at Seed. 10.2% of ₹20 Cr" result="= ₹2.04 Cr on ₹50L invested = 4x return in 12-18 months." />
-                </div>
-            </div>
-        </div>
-    );
-}
-
-export function SectionRoadmap() {
-    const phases = [
-        { phase: 'Hub 1', time: 'M1-4', milestone: 'Prove model, hub profitable by M3', capital: '₹10.6L from pre-seed' },
-        { phase: 'Hub 2', time: 'M5-8', milestone: 'Ambattur, different demographic validates model', capital: '₹8.9L from pre-seed' },
-        { phase: 'Hub 3', time: 'M9-12', milestone: 'Anna Nagar, premium pricing, Seed-ready metrics', capital: '₹8.9L from pre-seed' },
-        { phase: 'Seed', time: 'M12-18', milestone: '10-15 hubs Chennai, franchise model launch', capital: '₹3-5 Cr' },
-        { phase: 'Expansion', time: 'M18-24', milestone: 'Bangalore + Hyderabad, 30+ hubs', capital: 'From Seed round' },
-        { phase: 'Series A', time: 'M24-36', milestone: '100+ hubs, 5-8 cities, add wash+dry service', capital: '₹15-20 Cr' },
-        { phase: 'Series B', time: 'M36-48', milestone: '500+ hubs, 15-20 cities, subscription model', capital: '₹50-80 Cr' },
-        { phase: 'Series C', time: 'M48-60', milestone: '2,000+ hubs, pan-India, global pilot UAE/SEA', capital: '₹200+ Cr' },
-    ];
-    return (
-        <div data-section="20" className="section-block">
-            <div className="section-reveal">
-                <SH num={20} tag="Growth Roadmap" tagColor="coral" title="Pre-Seed to Series C." highlight="4 Phases of Growth." />
-                <div className="table-scroll-wrapper max-w-5xl mx-auto mb-4">
-                    <table className="financial-table"><thead><tr><th>Phase</th><th>Timeline</th><th>Milestone</th><th>Capital</th></tr></thead>
-                        <tbody>{phases.map((p, i) => (<tr key={i}><td className="font-bold">{p.phase}</td><td>{p.time}</td><td>{p.milestone}</td><td>{p.capital}</td></tr>))}</tbody>
-                    </table>
-                </div>
-                <h3 className="font-display text-sm text-center text-[#1A1A1A] mb-3">The Four Phases</h3>
-                <div className="space-y-3 max-w-3xl mx-auto">
-                    <div className="neo-card p-3"><span className="font-display text-xs text-[#1A1A1A] block mb-1">Phase 1: IRON (Now to Year 2)</span><span className="font-mono text-[9px] text-[#4A4A4A]">Doorstep machine ironing. Prove the hub model works, is profitable, and repeatable. Build the operational playbook that becomes the franchise manual.</span></div>
-                    <div className="neo-card p-3"><span className="font-display text-xs text-[#1A1A1A] block mb-1">Phase 2: WASH/DRY/IRON (Year 2-3)</span><span className="font-mono text-[9px] text-[#4A4A4A]">Add washing machines and dryers to existing hubs. Revenue per customer jumps from ₹658 to ₹2,000/month. Same hub, same delivery fleet, 3x revenue.</span></div>
-                    <div className="neo-card p-3"><span className="font-display text-xs text-[#1A1A1A] block mb-1">Phase 3: SUBSCRIPTION (Year 3-4)</span><span className="font-mono text-[9px] text-[#4A4A4A]">₹999/month unlimited ironing plan. Become a household utility like electricity or internet. Predictable MRR, zero churn on committed plans.</span></div>
-                    <div className="neo-card p-3"><span className="font-display text-xs text-[#1A1A1A] block mb-1">Phase 4: CLOTHING RENTAL (Year 5+)</span><span className="font-mono text-[9px] text-[#4A4A4A]">Circular fashion. Clothing rental and care combined. Zero new infrastructure needed — we already handle garments daily. Global expansion: UAE, Southeast Asia, Africa.</span></div>
-                </div>
-            </div>
-        </div>
-    );
-}
-
-export function SectionCompetition() {
-    const competitors = [
-        { player: 'Dhobi (10L+ across India)', price: '₹10/piece', model: 'Coal iron, roadside', advantage: '₹1 more for 10x quality + doorstep + zero damage (steam vs coal). Dhobi damage rate 2-5% vs our 0.1%.' },
-        { player: 'UClean (500+ stores)', price: '₹40-60/piece', model: 'Store walk-in, franchise', advantage: '75% cheaper. Doorstep delivery vs customer walk-in. Dark hub model vs expensive retail rent.' },
-        { player: 'Tumbledry (150+ stores)', price: '₹35-50/piece', model: 'Store walk-in', advantage: 'Same advantages as against UClean. We are 3-4x cheaper.' },
-        { player: 'App Aggregators', price: '₹30-40/piece', model: 'Marketplace model', advantage: 'We own operations end-to-end. Quality control, pricing, delivery — all in our hands. Not a middleware.' },
-    ];
-    return (
-        <div data-section="21" className="section-block">
-            <div className="section-reveal">
-                <SH num={21} tag="Competition" tagColor="pink" title="Competitive Landscape." highlight="75% Cheaper than Organised Players." />
-                <div className="table-scroll-wrapper max-w-5xl mx-auto mb-4">
-                    <table className="financial-table"><thead><tr><th>Player</th><th>Price</th><th>Model</th><th>Our Advantage</th></tr></thead>
-                        <tbody>{competitors.map((c, i) => (<tr key={i}><td className="font-bold">{c.player}</td><td>{c.price}</td><td>{c.model}</td><td className="text-[#8A8A8A]">{c.advantage}</td></tr>))}</tbody>
-                    </table>
-                </div>
-                <div className="neo-card-flat bg-[#F5F0E8] p-4 max-w-3xl mx-auto">
-                    <span className="font-display text-xs text-[#1A1A1A] block mb-2">Why UClean Cannot Copy Our Model</span>
-                    <span className="font-mono text-[9px] text-[#4A4A4A] block">Pricing at ₹11 would cannibalise their ₹40-60 revenue per piece. 500 franchise owners paying premium rents would revolt. This is a textbook Innovator&apos;s Dilemma — the incumbent cannot adopt the disruptor&apos;s model without destroying their existing business. Their franchise model requires high-rent retail storefronts. Our dark hub model requires nothing visible to the public.</span>
-                </div>
-            </div>
-        </div>
-    );
-}
-
-export function SectionKeyNumbers() {
-    const metrics = [
-        { metric: 'Machine Specifications', value: '₹4.6L, 5-foot, 4 units/hr, 150 pcs/hr (2 operators), 10 hours continuous operation' },
-        { metric: 'Machine capacity', value: '1,500 pcs/day (we use 38% at steady state 570 pcs/day)' },
-        { metric: 'Hub OPEX', value: '₹81,500/month (includes ₹5K damage reserve)' },
-        { metric: 'Hub fixed costs', value: '₹64,000/month' },
-        { metric: 'Hub breakeven', value: '209 pcs/day = 14% machine utilisation. Calculation: ₹64,000 / ₹11.80 / 26' },
-        { metric: 'Company overhead', value: '₹56,500/month (flat regardless of hub count)' },
-        { metric: 'Company breakeven', value: '393 pcs/day. Calculation: ₹120,500 / ₹11.80 / 26' },
-        { metric: 'Variable cost per piece', value: '₹1.35 (₹17,500 variable costs / ~13,000 pieces)' },
-        { metric: 'Contribution margin', value: '₹11.80 per piece (89.7%). Calculation: ₹13.15 - ₹1.35' },
-        { metric: 'Electricity per piece', value: '₹0.27 (27 paisa). Machine 4 units/hr / 150 pcs/hr x ₹7.50/unit' },
-        { metric: 'Damage rate', value: '0.1% (vs dhobi coal iron 2-5%). 20-50x safer.' },
-        { metric: 'Hub profit at steady state', value: '~₹1,10,000/month at 570 pcs/day (55% margin)' },
-        { metric: 'Year 1 bank balance', value: '~₹38-39L from ₹50L invested (76-78% capital preserved)' },
-        { metric: 'Peak cumulative loss', value: '~₹2.42L at Month 5' },
-        { metric: 'The Ask', value: '₹50L for 12% at ₹4.17 Cr post-money' },
-        { metric: 'LTV', value: '₹15,792 (₹658/month x 24 months)' },
-        { metric: 'CAC', value: '₹400 (door-to-door, not digital ads)' },
-        { metric: 'LTV:CAC', value: '39.5x (benchmark: 3x healthy, 5x great)' },
-        { metric: 'Tech cost', value: '₹3,000/month. CEO builds app via own dev studio Hitroo.' },
-        { metric: 'Total CAPEX (3 hubs)', value: '₹28.4L (₹10.6L + ₹8.9L + ₹8.9L)' },
-        { metric: 'Payback period', value: '₹10.6L CAPEX / ₹1.1L monthly profit = ~10 months' },
-        { metric: 'Runway (worst case)', value: '₹35L / ₹55K monthly loss = 63 months = 5+ years' },
-    ];
-    return (
-        <div data-section="22" className="section-block">
-            <div className="section-reveal">
-                <SH num={22} tag="Key Numbers" tagColor="coral" title="Cold Reference." highlight="Every Metric at a Glance." />
-                <div className="table-scroll-wrapper max-w-5xl mx-auto">
-                    <table className="financial-table"><thead><tr><th>Metric</th><th>Value & Calculation</th></tr></thead>
-                        <tbody>{metrics.map((m, i) => (<tr key={i}><td className="font-bold">{m.metric}</td><td>{m.value}</td></tr>))}</tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    );
-}
-
-export function SectionFormulas() {
-    const formulas = [
-        { what: 'Contribution Margin', formula: 'Revenue/pc - Variable cost/pc', number: '₹13.15 - ₹1.35 = ₹11.80' },
-        { what: 'CM %', formula: 'CM / Revenue per piece', number: '₹11.80 / ₹13.15 = 89.7%' },
-        { what: 'Hub Breakeven', formula: 'Hub fixed / CM per piece / 26 days', number: '₹64,000 / ₹11.80 / 26 = 209/day' },
-        { what: 'Company Breakeven', formula: '(Hub fixed + Co. OH) / CM / 26', number: '(₹64K + ₹56.5K) / ₹11.80 / 26 = 393/day' },
-        { what: 'Gross Margin %', formula: '(Revenue - Variable) / Revenue', number: '(₹13.15 - ₹1.35) / ₹13.15 = 89.7%' },
-        { what: 'Net Margin %', formula: 'Net Profit / Revenue', number: '₹53,614 / ₹1,94,883 = 27.5% at 570/day' },
-        { what: 'LTV', formula: 'ARPU x Lifespan months', number: '₹658 x 24 = ₹15,792' },
-        { what: 'CAC', formula: 'Marketing spend / Customers acquired', number: '~₹18,500 / ~46 = ~₹400' },
-        { what: 'LTV:CAC', formula: 'LTV / CAC', number: '₹15,792 / ₹400 = 39.5x' },
-        { what: 'Payback Period', formula: 'CAC / Monthly contribution per customer', number: '₹400 / ₹590 = 20 days' },
-        { what: 'Post-Money Valuation', formula: 'Investment / Equity %', number: '₹50L / 12% = ₹4.17 Cr' },
-        { what: 'Pre-Money', formula: 'Post-Money - Investment', number: '₹4.17 Cr - ₹50L = ₹3.67 Cr' },
-        { what: 'Dilution', formula: 'Each holder x (1 - new %)', number: '50% x 0.88 = 44%' },
-        { what: 'Utilisation', formula: 'Actual volume / Machine capacity', number: '570 / 1,500 = 38%' },
-        { what: 'Runway', formula: 'Cash in bank / Monthly burn', number: '₹38L / ₹87K = 44 months' },
-        { what: 'EBITDA', formula: 'Net profit + Depreciation', number: '₹53.6K + ₹7K = ₹60.6K' },
-        { what: 'Burn Rate', formula: 'Total costs - Revenue (when negative)', number: 'Month 1: ₹87K' },
-        { what: 'ROI', formula: '(Final value - Investment) / Investment', number: '(₹2.5Cr - ₹50L) / ₹50L = 4x' },
-        { what: 'Monthly Revenue', formula: 'Pieces/day x Blended rate x 26', number: '570 x ₹13.15 x 26 = ₹1,94,883' },
-        { what: 'Hub Profit at X pcs/day', formula: '(CM x X x 26) - Hub Fixed', number: '(₹11.80 x 570 x 26) - ₹64,000 = ₹1,10,764' },
-        { what: 'CAPEX Payback', formula: 'CAPEX / Monthly Hub Profit', number: '₹10.6L / ₹1.1L = ~10 months' },
-    ];
-    return (
-        <div data-section="23" className="section-block">
-            <div className="section-reveal">
-                <SH num={23} tag="Formulas" tagColor="pink" title="Complete Formula Reference." highlight="Every Calculation." />
-                <div className="table-scroll-wrapper max-w-5xl mx-auto">
-                    <table className="financial-table"><thead><tr><th>What</th><th>Formula</th><th>Your Number</th></tr></thead>
-                        <tbody>{formulas.map((f, i) => (<tr key={i}><td className="font-bold">{f.what}</td><td className="font-mono text-[8px] text-[#4A4A4A]">{f.formula}</td><td className="font-bold">{f.number}</td></tr>))}</tbody>
-                    </table>
-                </div>
-                <div className="neo-card-flat p-3 max-w-xl mx-auto mt-4 text-center">
-                    <span className="font-mono text-[9px] text-[#4A4A4A]">All costs are first-principles, supplier-verified. Machine specs from Coimbatore manufacturer. Electricity from TANGEDCO tariff. Van from Tata dealer quote. Operator salaries from Avadi local benchmarking. Nothing estimated. Everything sourced.</span>
+                    <CB label="₹15 LAKHS PROVES IT" formula="Seed scales it. Series A franchises it." result="Your money is protected. Your upside is uncapped." />
                 </div>
             </div>
         </div>
